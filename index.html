@@ -268,7 +268,46 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);ove
       <div class="f"><label>Direcci&oacute;n</label><input type="text" id="fd" placeholder="Calle y n&uacute;mero" oninput="syncField('dir',this.value)"></div>
       <div class="two">
         <div class="mf"><label>Zona</label>
-          <select id="fz"><option value="">—</option><option>Sants-Montju&iuml;c</option><option>Eixample</option><option>Sant Mart&iacute;</option><option>Horta-Guinard&oacute;</option><option>Sant Andreu</option><option>Nou Barris</option><option>Hospitalet</option><option>Cornell&agrave;</option><option>Santa Coloma</option><option>Badalona</option><option>Otra</option></select>
+          <select id="fz" onchange="syncField('zona',this.value)" style="font-size:13px">
+  <option value="">— Zona —</option>
+  <optgroup label="Barcelona ciudad">
+    <option>Barcelona - Eixample</option><option>Barcelona - Sants-Montju&iuml;c</option>
+    <option>Barcelona - Sant Mart&iacute;</option><option>Barcelona - Horta-Guinard&oacute;</option>
+    <option>Barcelona - Sant Andreu</option><option>Barcelona - Nou Barris</option>
+    <option>Barcelona - Gr&agrave;cia</option><option>Barcelona - Les Corts</option>
+    <option>Barcelona - Sarri&agrave;-Sant Gervasi</option><option>Barcelona - Ciutat Vella</option>
+  </optgroup>
+  <optgroup label="&Aacute;rea metropolitana">
+    <option>Badalona</option><option>Hospitalet de Llobregat</option>
+    <option>Cornell&agrave; de Llobregat</option><option>Santa Coloma de Gramenet</option>
+    <option>El Prat de Llobregat</option><option>Esplugues de Llobregat</option>
+    <option>Gav&agrave;</option><option>Viladecans</option><option>Castelldefels</option>
+    <option>Sant Boi de Llobregat</option><option>Molins de Rei</option>
+  </optgroup>
+  <optgroup label="Provincia Barcelona">
+    <option>Terrassa</option><option>Sabadell</option><option>Matar&oacute;</option>
+    <option>Granollers</option><option>Sant Cugat del Vall&egrave;s</option>
+    <option>Cerdanyola del Vall&egrave;s</option><option>Mollet del Vall&egrave;s</option>
+    <option>Ripollet</option><option>Manresa</option><option>Vic</option>
+    <option>Igualada</option><option>Vilanova i la Geltr&uacute;</option>
+    <option>Sitges</option><option>Berga</option>
+  </optgroup>
+  <optgroup label="Girona">
+    <option>Girona ciudad</option><option>Salt</option><option>Figueres</option>
+    <option>Blanes</option><option>Lloret de Mar</option><option>Olot</option>
+    <option>Roses</option><option>Palam&oacute;s</option><option>Platja d'Aro</option>
+    <option>Girona - Otra</option>
+  </optgroup>
+  <optgroup label="Tarragona">
+    <option>Tarragona ciudad</option><option>Reus</option><option>Salou</option>
+    <option>Cambrils</option><option>Tortosa</option><option>Vila-seca</option>
+    <option>Tarragona - Otra</option>
+  </optgroup>
+  <optgroup label="Lleida">
+    <option>Lleida ciudad</option><option>Lleida - Otra</option>
+  </optgroup>
+  <optgroup label="Otra"><option>Otra localidad</option></optgroup>
+</select>
         </div>
         <div class="mf"><label>Tel&eacute;fono</label><input type="tel" id="ft" placeholder="+34 6xx xxx xxx" oninput="syncField('tel',this.value)"></div>
       </div>
@@ -533,18 +572,64 @@ function getLoc(){
 
         var zonaEl = document.getElementById('fz');
         if(zonaEl && !zonaEl.value){
-          var cl = (locality||'').toLowerCase();
-          if(cl.includes('hospitalet')){ zonaEl.value='Hospitalet'; syncField('zona','Hospitalet'); }
-          else if(cl.includes('badalona')){ zonaEl.value='Badalona'; syncField('zona','Badalona'); }
-          else if(cl.includes('coloma')){ zonaEl.value='Santa Coloma'; syncField('zona','Santa Coloma'); }
-          else if(cl.includes('cornell')){ zonaEl.value='Cornellà'; syncField('zona','Cornellà'); }
-          else if(cl.includes('eixample')){ zonaEl.value='Eixample'; syncField('zona','Eixample'); }
-          else if(cl.includes('sant martí')||cl.includes('sant marti')){ zonaEl.value='Sant Martí'; syncField('zona','Sant Martí'); }
-          else if(cl.includes('sants')){ zonaEl.value='Sants-Montjuïc'; syncField('zona','Sants-Montjuïc'); }
-          else if(cl.includes('horta')){ zonaEl.value='Horta-Guinardó'; syncField('zona','Horta-Guinardó'); }
-          else if(cl.includes('sant andreu')){ zonaEl.value='Sant Andreu'; syncField('zona','Sant Andreu'); }
-          else if(cl.includes('nou barris')){ zonaEl.value='Nou Barris'; syncField('zona','Nou Barris'); }
-          else if(locality){ zonaEl.value='Otra'; syncField('zona','Otra'); }
+          var cl=(locality||'').toLowerCase();
+          var cityLow=(a.city||a.town||a.municipality||'').toLowerCase();
+          var countyLow=(a.county||'').toLowerCase();
+          var det='';
+          if(cl.includes('eixample')) det='Barcelona - Eixample';
+          else if(cl.includes('sants')||cl.includes('montju')) det='Barcelona - Sants-Montjuïc';
+          else if(cl.includes('sant mart')||cl.includes('poblenou')||cl.includes('clot')) det='Barcelona - Sant Martí';
+          else if(cl.includes('horta')||cl.includes('guinard')) det='Barcelona - Horta-Guinardó';
+          else if(cl.includes('sant andreu')||cl.includes('sagrera')) det='Barcelona - Sant Andreu';
+          else if(cl.includes('nou barris')||cl.includes('roquetes')) det='Barcelona - Nou Barris';
+          else if(cl.includes('gràcia')||cl.includes('gracia')) det='Barcelona - Gràcia';
+          else if(cl.includes('les corts')||cl.includes('pedralbes')) det='Barcelona - Les Corts';
+          else if(cl.includes('sarrià')||cl.includes('sarria')||cl.includes('gervasi')) det='Barcelona - Sarrià-Sant Gervasi';
+          else if(cl.includes('ciutat vella')||cl.includes('raval')||cl.includes('barceloneta')) det='Barcelona - Ciutat Vella';
+          else if(cl.includes('hospitalet')||cityLow.includes('hospitalet')) det='Hospitalet de Llobregat';
+          else if(cl.includes('badalona')||cityLow.includes('badalona')) det='Badalona';
+          else if(cl.includes('cornell')||cityLow.includes('cornell')) det='Cornellà de Llobregat';
+          else if(cl.includes('santa coloma')||cityLow.includes('santa coloma')) det='Santa Coloma de Gramenet';
+          else if(cl.includes('el prat')||cityLow.includes('prat de llobregat')) det='El Prat de Llobregat';
+          else if(cl.includes('esplugues')||cityLow.includes('esplugues')) det='Esplugues de Llobregat';
+          else if(cl.includes('gavà')||cl.includes('gava')) det='Gavà';
+          else if(cl.includes('viladecans')||cityLow.includes('viladecans')) det='Viladecans';
+          else if(cl.includes('castelldefels')||cityLow.includes('castelldefels')) det='Castelldefels';
+          else if(cl.includes('sant boi')||cityLow.includes('sant boi')) det='Sant Boi de Llobregat';
+          else if(cl.includes('molins de rei')||cityLow.includes('molins de rei')) det='Molins de Rei';
+          else if(cl.includes('terrassa')||cityLow.includes('terrassa')) det='Terrassa';
+          else if(cl.includes('sabadell')||cityLow.includes('sabadell')) det='Sabadell';
+          else if(cl.includes('mataró')||cl.includes('mataro')||cityLow.includes('matar')) det='Mataró';
+          else if(cl.includes('granollers')||cityLow.includes('granollers')) det='Granollers';
+          else if(cl.includes('sant cugat')||cityLow.includes('sant cugat')) det='Sant Cugat del Vallès';
+          else if(cl.includes('cerdanyola')||cityLow.includes('cerdanyola')) det='Cerdanyola del Vallès';
+          else if(cl.includes('mollet')||cityLow.includes('mollet')) det='Mollet del Vallès';
+          else if(cl.includes('ripollet')||cityLow.includes('ripollet')) det='Ripollet';
+          else if(cl.includes('manresa')||cityLow.includes('manresa')) det='Manresa';
+          else if((cl.includes('vic')||cityLow.includes('vic'))&&countyLow.includes('osona')) det='Vic';
+          else if(cl.includes('igualada')||cityLow.includes('igualada')) det='Igualada';
+          else if(cl.includes('vilanova')||cityLow.includes('vilanova')) det='Vilanova i la Geltrú';
+          else if(cl.includes('sitges')||cityLow.includes('sitges')) det='Sitges';
+          else if(cl.includes('berga')||cityLow.includes('berga')) det='Berga';
+          else if(cl.includes('blanes')||cityLow.includes('blanes')) det='Blanes';
+          else if(cl.includes('lloret')||cityLow.includes('lloret')) det='Lloret de Mar';
+          else if(cl.includes('figueres')||cityLow.includes('figueres')) det='Figueres';
+          else if(cl.includes('olot')||cityLow.includes('olot')) det='Olot';
+          else if(cl.includes('roses')||cityLow.includes('roses')) det='Roses';
+          else if(cl.includes('palamós')||cityLow.includes('palam')) det='Palamós';
+          else if(cl.includes('platja')&&cl.includes('aro')) det="Platja d'Aro";
+          else if(cl.includes('salt')&&(countyLow.includes('giron')||cityLow.includes('salt'))) det='Salt';
+          else if(cityLow.includes('girona')||countyLow.includes('giron')) det='Girona ciudad';
+          else if(cl.includes('reus')||cityLow.includes('reus')) det='Reus';
+          else if(cl.includes('salou')||cityLow.includes('salou')) det='Salou';
+          else if(cl.includes('cambrils')||cityLow.includes('cambrils')) det='Cambrils';
+          else if(cl.includes('tortosa')||cityLow.includes('tortosa')) det='Tortosa';
+          else if(cl.includes('vila-seca')||cityLow.includes('vila-seca')) det='Vila-seca';
+          else if(cityLow.includes('tarragona')||countyLow.includes('tarragona')) det='Tarragona ciudad';
+          else if(cityLow.includes('lleida')||cl.includes('lleida')) det='Lleida ciudad';
+          else if(cityLow.includes('barcelona')) det='Barcelona - Eixample';
+          else if(locality) det='Otra localidad';
+          if(det){ zonaEl.value=det; syncField('zona',det); }
         }
 
         if(curV){
