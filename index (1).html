@@ -1,0 +1,1903 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Relevamiento · Intertropico</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+:root{
+  --brand:#1A3C5C; --accent:#E8500A; --green:#16803C; --amber:#B45309; --red:#B91C1C;
+  --bg:#F4F5F7; --card:#fff; --border:#E2E5EA; --text:#111827; --muted:#6B7280;
+  --radius:12px; --safe:env(safe-area-inset-bottom,16px);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);overscroll-behavior:none}
+/* SCREENS */
+.sc{position:fixed;inset:0;display:none;flex-direction:column;background:var(--bg)}
+.sc.on{display:flex}
+/* TOPBAR */
+.tb{background:var(--brand);color:#fff;padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top));display:flex;align-items:center;gap:10px;flex-shrink:0;z-index:10}
+.tb-bk{width:36px;height:36px;border:none;background:rgba(255,255,255,.15);border-radius:8px;color:#fff;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tb-t{font-size:16px;font-weight:600;flex:1;line-height:1.2}
+.tb-s{font-size:11px;opacity:.7;margin-top:1px}
+.tb-btn{background:var(--accent);border:none;color:#fff;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;flex-shrink:0;white-space:nowrap}
+/* SCROLL */
+.scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 14px calc(14px + var(--safe))}
+/* CARD */
+.card{background:var(--card);border-radius:var(--radius);border:1px solid var(--border);margin-bottom:10px;overflow:hidden}
+.ch{padding:10px 14px;font-size:12px;font-weight:700;color:var(--brand);border-bottom:1px solid var(--border);background:#F8F9FB;text-transform:uppercase;letter-spacing:.4px}
+/* FIELDS */
+.f{margin-bottom:12px}
+.f label{font-size:12px;font-weight:600;color:var(--muted);display:block;margin-bottom:5px;text-transform:uppercase;letter-spacing:.4px}
+.f input,.f select,.f textarea{width:100%;font-size:15px;padding:11px 12px;border:1.5px solid var(--border);border-radius:9px;background:var(--card);color:var(--text);font-family:'DM Sans',sans-serif;-webkit-appearance:none}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--brand)}
+.f textarea{resize:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.mf label{font-size:11px;font-weight:600;color:var(--muted);display:block;margin-bottom:4px;text-transform:uppercase;letter-spacing:.3px}
+.mf input,.mf select{width:100%;font-size:14px;padding:9px 10px;border:1.5px solid var(--border);border-radius:8px;background:transparent;color:var(--text);font-family:'DM Sans',sans-serif;-webkit-appearance:none}
+.mf input:focus,.mf select:focus{outline:none;border-color:var(--brand)}
+/* BUTTONS */
+.btn{width:100%;padding:14px;border:none;border-radius:var(--radius);font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:8px;font-family:'DM Sans',sans-serif}
+.btn:active{opacity:.85}
+.btn-brand{background:var(--brand);color:#fff}
+.btn-green{background:var(--green);color:#fff}
+.btn-accent{background:var(--accent);color:#fff}
+.btn-out{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+.btn-red{background:#FEE2E2;color:var(--red)}
+/* HOME */
+.hero{background:var(--brand);color:#fff;padding:18px 16px 14px;flex-shrink:0;padding-top:max(18px,env(safe-area-inset-top))}
+.hero-lbl{font-size:11px;font-weight:600;opacity:.6;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
+.hero-t{font-size:22px;font-weight:700;margin-bottom:1px}
+.hero-s{font-size:12px;opacity:.65}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:10px 14px 0;flex-shrink:0}
+.stat{background:var(--card);border-radius:var(--radius);border:1px solid var(--border);padding:10px;text-align:center}
+.stat-v{font-size:22px;font-weight:700;color:var(--accent)}
+.stat-l{font-size:10px;color:var(--muted);margin-top:1px}
+.home-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 14px 0;flex-shrink:0}
+.hbtn{padding:13px;border:none;border-radius:var(--radius);font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;font-family:'DM Sans',sans-serif}
+.hbtn:active{opacity:.85}
+.hbtn-p{background:var(--accent);color:#fff}
+.hbtn-s{background:var(--brand);color:#fff}
+.banner{margin:8px 14px 0;padding:9px 14px;border-radius:var(--radius);font-size:12px;font-weight:600;display:flex;align-items:center;gap:8px;flex-shrink:0}
+.bn-ok{background:#DCFCE7;color:var(--green)}
+.bn-pend{background:#FEF3C7;color:var(--amber)}
+.sec-t{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;margin-top:2px}
+/* VISIT LIST */
+.vi{background:var(--card);border-radius:var(--radius);border:1px solid var(--border);padding:12px 14px;margin-bottom:8px;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.vi:active{background:#F8F9FB}
+.vdot{width:8px;height:8px;border-radius:50%;margin-top:5px;flex-shrink:0}
+.dok{background:var(--green)}.dpend{background:var(--amber)}
+.vn{font-size:14px;font-weight:600}
+.vm{font-size:12px;color:var(--muted);margin-top:2px}
+.pills{display:flex;gap:5px;margin-top:5px;flex-wrap:wrap}
+.pill{font-size:10px;font-weight:600;padding:2px 7px;border-radius:20px}
+.pg{background:#DCFCE7;color:var(--green)}
+.pa{background:#FEF3C7;color:var(--amber)}
+.pr{background:#FEE2E2;color:var(--red)}
+/* LOC */
+.loc-btn{width:100%;padding:11px;background:#EFF6FF;border:1.5px solid #BFDBFE;border-radius:9px;color:#1D4ED8;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;font-family:'DM Sans',sans-serif;margin-bottom:12px}
+.loc-res{background:#EFF6FF;border:1px solid #BFDBFE;border-radius:8px;padding:10px 12px;font-size:12px;color:#1D4ED8;margin-bottom:12px;display:none}
+/* CAT LIST */
+.ci{background:var(--card);border-radius:var(--radius);border:1px solid var(--border);margin-bottom:8px;overflow:hidden;cursor:pointer}
+.ci-h{padding:12px 14px;display:flex;align-items:center;gap:10px}
+.ci-h:active{background:#F8F9FB}
+.ci-ic{font-size:20px;flex-shrink:0}
+.ci-inf{flex:1}
+.ci-n{font-size:14px;font-weight:600}
+.ci-s{font-size:11px;color:var(--muted);margin-top:2px}
+.ci-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.cd-ok{background:var(--green)}.cd-em{background:var(--border)}
+/* CAT DETAIL */
+.sec{padding:14px;border-bottom:1px solid var(--border)}
+.sec:last-child{border-bottom:none}
+.sec-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-bottom:10px;color:var(--brand)}
+/* BRAND TOGGLE */
+.br{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)}
+.br:last-child{border-bottom:none}
+.br-n{font-size:14px;font-weight:600}
+.br-s{font-size:11px;color:var(--muted);margin-top:1px}
+.togs{display:flex;gap:6px}
+.tog{padding:9px 14px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;background:transparent;color:var(--muted);font-family:'DM Sans',sans-serif}
+.tog:active{transform:scale(.96)}
+.t-si{background:#DCFCE7;color:var(--green);border-color:#86EFAC}
+.t-no{background:#FEE2E2;color:var(--red);border-color:#FCA5A5}
+/* PRICE */
+.pr-row{display:grid;grid-template-columns:1fr 90px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)}
+.pr-row:last-child{border-bottom:none}
+.pr-lbl{font-size:13px;font-weight:500}
+.pr-inp{font-size:15px;font-weight:700;padding:8px 10px;border:1.5px solid var(--border);border-radius:8px;text-align:right;background:transparent;color:var(--text);font-family:'DM Sans',sans-serif;width:100%}
+.pr-inp:focus{outline:none;border-color:var(--brand)}
+/* COMP */
+.comp-item{background:#FFF7ED;border:1.5px solid #FED7AA;border-radius:10px;padding:12px;margin-bottom:8px;position:relative}
+.comp-del{position:absolute;top:8px;right:8px;background:none;border:none;color:var(--red);font-size:16px;cursor:pointer;padding:2px}
+.comp-add{width:100%;padding:10px;background:#FFF7ED;border:1.5px dashed #FCD34D;border-radius:8px;color:var(--amber);font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:8px}
+/* PHOTOS */
+.ph-strip{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.ph-th{width:68px;height:68px;border-radius:8px;object-fit:cover;border:2px solid var(--border);cursor:pointer}
+.ph-add{width:68px;height:68px;border-radius:8px;border:2px dashed var(--border);background:var(--bg);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:26px}
+/* LIGHTBOX */
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.93);z-index:9999;display:none;align-items:center;justify-content:center;flex-direction:column}
+.lb.on{display:flex}
+.lb-x{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;width:36px;height:36px;background:rgba(255,255,255,.2);border:none;border-radius:50%;color:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lb-img{max-width:95vw;max-height:78vh;border-radius:8px;object-fit:contain}
+.lb-del{margin-top:16px;background:#B91C1C;border:none;color:#fff;padding:10px 24px;border-radius:30px;font-size:14px;font-weight:700;cursor:pointer}
+/* SUMMARY */
+.sum-hero{background:var(--brand);color:#fff;border-radius:var(--radius);padding:14px;margin-bottom:12px}
+.sum-n{font-size:17px;font-weight:700}
+.sum-m{font-size:12px;opacity:.7;margin-top:2px}
+.st4{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.stc{background:var(--card);border-radius:var(--radius);border:1px solid var(--border);padding:12px;text-align:center}
+.stc-v{font-size:26px;font-weight:700}
+.stc-l{font-size:11px;color:var(--muted);margin-top:2px}
+.ibox{background:var(--card);border-radius:var(--radius);border:1px solid var(--border);padding:12px;margin-bottom:8px}
+.il{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px}
+.iv{font-size:13px;line-height:1.5}
+.wbox{background:#FFF7ED;border:1.5px solid #FED7AA;border-radius:var(--radius);padding:12px;margin-bottom:8px}
+.wt{font-weight:700;color:var(--amber);font-size:12px;margin-bottom:4px;text-transform:uppercase}
+.abox{background:#F0FDF4;border:1.5px solid #86EFAC;border-radius:var(--radius);padding:12px;margin-bottom:8px}
+.at{font-weight:700;color:var(--green);font-size:12px;margin-bottom:4px;text-transform:uppercase}
+/* TOAST */
+.toast{position:fixed;bottom:calc(20px + var(--safe));left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 20px;border-radius:30px;font-size:13px;font-weight:600;z-index:9998;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+/* EMPTY */
+.empty{text-align:center;padding:40px 20px;color:var(--muted)}
+/* MODAL */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9990;display:none;align-items:flex-end;justify-content:center}
+.modal.on{display:flex}
+.modal-sheet{background:var(--card);border-radius:20px 20px 0 0;width:100%;max-width:480px;padding:24px 20px calc(24px + var(--safe))}
+.modal-t{font-size:17px;font-weight:700;color:var(--brand);margin-bottom:4px}
+.modal-s{font-size:12px;color:var(--muted);margin-bottom:20px}
+.date-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.df label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;display:block;margin-bottom:5px}
+.df input{width:100%;font-size:15px;padding:11px 12px;border:1.5px solid var(--border);border-radius:9px;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;-webkit-appearance:none}
+.df input:focus{outline:none;border-color:var(--brand)}
+.qbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.qbtn{padding:10px;border:1.5px solid var(--border);border-radius:9px;background:transparent;color:var(--brand);font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif}
+.qbtn:active{background:var(--bg)}
+.modal-prev{font-size:12px;color:var(--muted);margin-bottom:14px;min-height:18px}
+.modal-acts{display:grid;grid-template-columns:1fr 2fr;gap:10px}
+.btn-cancel{padding:13px;border:1.5px solid var(--border);border-radius:var(--radius);background:transparent;color:var(--muted);font-size:14px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif}
+.btn-gen{padding:13px;border:none;border-radius:var(--radius);background:var(--brand);color:#fff;font-size:14px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif}
+/* RESUMEN DIA */
+.dh{background:var(--brand);color:#fff;border-radius:var(--radius);padding:14px;margin-bottom:10px}
+.dt{font-size:16px;font-weight:700}
+.dm{font-size:12px;opacity:.7;margin-top:2px}
+.dstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.dsc{background:var(--card);border-radius:var(--radius);border:1px solid var(--border);padding:10px;text-align:center}
+.dsc-v{font-size:20px;font-weight:700;color:var(--accent)}
+.dsc-l{font-size:10px;color:var(--muted);margin-top:2px}
+
+/* CONGELADOS SPECIAL FIELDS */
+.cong-block{background:#F0F9FF;border:1.5px solid #BAE6FD;border-radius:10px;padding:12px;margin-bottom:10px}
+.cong-block-title{font-size:12px;font-weight:700;color:#0369A1;margin-bottom:8px;text-transform:uppercase;letter-spacing:.3px}
+.cong-row{margin-bottom:8px}
+.cong-row label{font-size:11px;font-weight:600;color:var(--muted);display:block;margin-bottom:4px}
+.cong-row input,.cong-row select{width:100%;font-size:13px;padding:8px 10px;border:1.5px solid var(--border);border-radius:7px;background:#fff;color:var(--text);font-family:'DM Sans',sans-serif}
+/* KURUPI CLIENT BADGE */
+.kurupi-badge{background:#FEF3C7;border:1.5px solid #FCD34D;border-radius:9px;padding:10px 12px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.kurupi-badge.active{background:#DCFCE7;border-color:#86EFAC}
+/* COMP QUICK SUGGEST */
+.comp-suggest-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.comp-suggest-btn{padding:7px 12px;border:1.5px solid var(--border);border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;background:transparent;color:var(--muted);font-family:'DM Sans',sans-serif}
+.comp-suggest-btn:active{background:var(--bg)}
+/* CONCLUSION SECTION */
+.conclusion-box{background:linear-gradient(135deg,#FFFBEB,#FEF3C7);border:2px solid #FCD34D;border-radius:var(--radius);padding:16px;margin-bottom:12px}
+.conclusion-title{font-size:13px;font-weight:700;color:#92400E;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.conclusion-box textarea{width:100%;font-size:14px;padding:11px 12px;border:1.5px solid #FCD34D;border-radius:9px;background:#fff;color:var(--text);font-family:'DM Sans',sans-serif;resize:none;min-height:90px}
+.conclusion-box textarea:focus{outline:none;border-color:#92400E}
+.conclusion-hint{font-size:11px;color:#92400E;margin-top:6px;line-height:1.4}
+/* BUEN CLIENTE TOGGLE */
+.buen-cliente-row{display:flex;gap:8px;margin-bottom:10px}
+.bc-tog{flex:1;padding:11px;border:1.5px solid var(--border);border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;background:transparent;color:var(--muted);font-family:'DM Sans',sans-serif;text-align:center}
+.bc-tog.bc-on{background:#DCFCE7;color:var(--green);border-color:#86EFAC}
+
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+<div class="lb" id="lb"><button class="lb-x" onclick="closeLb()">&#x2715;</button><img class="lb-img" id="lb-img" src="" alt=""><button class="lb-del" onclick="delPhoto()">&#x1F5D1; Eliminar</button></div>
+
+<!-- MODAL INFORME -->
+<div class="modal" id="inf-modal" onclick="closeModal(event)">
+  <div class="modal-sheet">
+    <div class="modal-t">&#x1F4C4; Generar informe de visitas</div>
+    <div class="modal-s">Seleccion&aacute; el per&iacute;odo del informe</div>
+    <div class="date-row">
+      <div class="df"><label>Desde</label><input type="date" id="inf-desde" onchange="updPrev()"></div>
+      <div class="df"><label>Hasta</label><input type="date" id="inf-hasta" onchange="updPrev()"></div>
+    </div>
+    <div class="qbtns">
+      <button class="qbtn" onclick="qDate('hoy')">&#x1F4C5; Hoy</button>
+      <button class="qbtn" onclick="qDate('ayer')">&#x23F0; Ayer</button>
+      <button class="qbtn" onclick="qDate('semana')">&#x1F4C6; Esta semana</button>
+      <button class="qbtn" onclick="qDate('todo')">&#x1F4CB; Todo</button>
+    </div>
+    <div class="modal-prev" id="inf-prev"></div>
+    <div class="modal-acts">
+      <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+      <button class="btn-gen" onclick="confirmInforme()">&#x1F4C4; Generar PDF</button>
+    </div>
+  </div>
+</div>
+
+<!-- HOME -->
+<div class="sc on" id="s-home">
+  <div class="hero">
+    <div class="hero-lbl">Intertropico &middot; Campo 2026</div>
+    <div class="hero-t">Relevamiento BCN</div>
+    <div class="hero-s">Auditor&iacute;a de mercado &middot; Canal tradicional</div>
+  </div>
+  <div id="banner" class="banner" style="display:none"></div>
+  <div class="stats">
+    <div class="stat"><div class="stat-v" id="ht">0</div><div class="stat-l">Tiendas</div></div>
+    <div class="stat"><div class="stat-v" id="hs">0</div><div class="stat-l">&#x2601;&#xFE0F; Nube</div></div>
+    <div class="stat"><div class="stat-v" id="hp">0</div><div class="stat-l">&#x26A0;&#xFE0F; Local</div></div>
+  </div>
+  <div class="home-btns">
+    <button class="hbtn hbtn-p" onclick="goNew()">+ Nueva visita</button>
+    <button class="hbtn hbtn-s" onclick="goRd()">&#x1F4CA; Historial</button>
+  </div>
+  <div style="padding:6px 14px 0;flex-shrink:0">
+    <button onclick="syncFromCloud()" style="width:100%;padding:10px;border:1.5px solid #BFDBFE;border-radius:var(--radius);background:#EFF6FF;color:#1D4ED8;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;display:flex;align-items:center;justify-content:center;gap:6px">&#x2193; Cargar historial desde la nube</button>
+    <button onclick="sbDiag()" style="width:100%;margin-top:6px;padding:9px;border:1.5px solid var(--border);border-radius:var(--radius);background:transparent;color:var(--muted);font-size:12px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif">&#x1F527; Diagn&oacute;stico de conexi&oacute;n</button>
+  </div>
+  <div class="scroll" style="padding-top:12px">
+    <div class="sec-t">Visitas guardadas</div>
+    <div id="vlist"></div>
+  </div>
+</div>
+
+<!-- NEW VISIT -->
+<div class="sc" id="s-new">
+  <div class="tb">
+    <button class="tb-bk" onclick="go('s-home')">&#x2190;</button>
+    <div class="tb-t">Nueva tienda</div>
+  </div>
+  <div class="scroll">
+    <div class="card" style="padding:14px">
+      <div class="ch" style="margin:-14px -14px 14px;border-radius:12px 12px 0 0">&#x1F4CD; Localizaci&oacute;n</div>
+      <button class="loc-btn" id="loc-btn" onclick="getLoc()">&#x1F4CD; Detectar ubicaci&oacute;n autom&aacute;ticamente</button>
+      <div class="loc-res" id="loc-res"></div>
+      <div class="f"><label>Nombre *</label><input type="text" id="fn" placeholder="Ej: Mercalatina" oninput="syncField('nombre',this.value)"></div>
+      <div class="f"><label>Direcci&oacute;n</label><input type="text" id="fd" placeholder="Calle y n&uacute;mero" oninput="syncField('dir',this.value)"></div>
+      <div class="two">
+        <div class="mf"><label>Zona</label>
+          <select id="fz" onchange="syncField('zona',this.value)" style="font-size:13px">
+  <option value="">— Zona —</option>
+  <optgroup label="Barcelona ciudad">
+    <option>Barcelona - Eixample</option><option>Barcelona - Sants-Montju&iuml;c</option>
+    <option>Barcelona - Sant Mart&iacute;</option><option>Barcelona - Horta-Guinard&oacute;</option>
+    <option>Barcelona - Sant Andreu</option><option>Barcelona - Nou Barris</option>
+    <option>Barcelona - Gr&agrave;cia</option><option>Barcelona - Les Corts</option>
+    <option>Barcelona - Sarri&agrave;-Sant Gervasi</option><option>Barcelona - Ciutat Vella</option>
+  </optgroup>
+  <optgroup label="&Aacute;rea metropolitana">
+    <option>Badalona</option><option>Hospitalet de Llobregat</option>
+    <option>Cornell&agrave; de Llobregat</option><option>Santa Coloma de Gramenet</option>
+    <option>El Prat de Llobregat</option><option>Esplugues de Llobregat</option>
+    <option>Gav&agrave;</option><option>Viladecans</option><option>Castelldefels</option>
+    <option>Sant Boi de Llobregat</option><option>Molins de Rei</option>
+  </optgroup>
+  <optgroup label="Provincia Barcelona">
+    <option>Terrassa</option><option>Sabadell</option><option>Matar&oacute;</option>
+    <option>Granollers</option><option>Sant Cugat del Vall&egrave;s</option>
+    <option>Cerdanyola del Vall&egrave;s</option><option>Mollet del Vall&egrave;s</option>
+    <option>Ripollet</option><option>Manresa</option><option>Vic</option>
+    <option>Igualada</option><option>Vilanova i la Geltr&uacute;</option>
+    <option>Sitges</option><option>Berga</option>
+  </optgroup>
+  <optgroup label="Girona">
+    <option>Girona ciudad</option><option>Salt</option><option>Figueres</option>
+    <option>Blanes</option><option>Lloret de Mar</option><option>Olot</option>
+    <option>Roses</option><option>Palam&oacute;s</option><option>Platja d'Aro</option>
+    <option>Girona - Otra</option>
+  </optgroup>
+  <optgroup label="Tarragona">
+    <option>Tarragona ciudad</option><option>Reus</option><option>Salou</option>
+    <option>Cambrils</option><option>Tortosa</option><option>Vila-seca</option>
+    <option>Tarragona - Otra</option>
+  </optgroup>
+  <optgroup label="Lleida">
+    <option>Lleida ciudad</option><option>Lleida - Otra</option>
+  </optgroup>
+  <optgroup label="Otra"><option>Otra localidad</option></optgroup>
+</select>
+        </div>
+        <div class="mf"><label>Tel&eacute;fono</label><input type="tel" id="ft" placeholder="+34 6xx xxx xxx" oninput="syncField('tel',this.value)"></div>
+      </div>
+      <div class="two">
+        <div class="mf"><label>Tipo</label>
+          <select id="ftp"><option value="">—</option><option>Supermercado latino</option><option>Colmado / bodega</option><option>Tienda especializada</option><option>Carnicer&iacute;a latina</option><option>HORECA</option><option>Otra</option></select>
+        </div>
+        <div class="mf"><label>Tama&ntilde;o</label>
+          <select id="fsz"><option value="">—</option><option>&lt;30 m&sup2;</option><option>30&#x2013;70 m&sup2;</option><option>70&#x2013;150 m&sup2;</option><option>&gt;150 m&sup2;</option></select>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="padding:14px">
+      <div class="ch" style="margin:-14px -14px 14px;border-radius:12px 12px 0 0">&#x1F4E6; Distribuidor</div>
+      <div class="f">
+        <label>&#x1F4E6; &iquest;Atendido por <strong>Papagayo</strong>?</label>
+        <div style="display:flex;gap:8px;margin-bottom:4px">
+          <button type="button" id="pap-si" onclick="setPapagayo('si')" style="flex:1;padding:11px;border:1.5px solid var(--border);border-radius:9px;font-size:14px;font-weight:600;cursor:pointer;background:transparent;color:var(--muted);font-family:'DM Sans',sans-serif">&#x2713; S&iacute;, Papagayo</button>
+          <button type="button" id="pap-no" onclick="setPapagayo('no')" style="flex:1;padding:11px;border:1.5px solid var(--border);border-radius:9px;font-size:14px;font-weight:600;cursor:pointer;background:transparent;color:var(--muted);font-family:'DM Sans',sans-serif">&#x2717; No es Papagayo</button>
+        </div>
+      </div>
+      <div class="f"><label>Distribuidor principal</label><input type="text" id="fdist" placeholder="Papagayo, Distribar, directo..." oninput="syncField('dist',this.value)"></div>
+      <div class="f">
+        <label>Otros distribuidores presentes en la tienda</label>
+        <div id="otros-dist-list"></div>
+        <button type="button" onclick="addOtroDist()" style="width:100%;padding:9px;background:transparent;border:1.5px dashed var(--border);border-radius:8px;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:6px">+ Agregar otro distribuidor</button>
+      </div>
+      <div class="two">
+        <div class="mf"><label>Satisfacci&oacute;n</label>
+          <select id="fsat" onchange="syncField('sat',this.value)"><option value="">—</option><option>Muy contento</option><option>Contento</option><option>Regular</option><option>Insatisfecho</option></select>
+        </div>
+        <div class="mf"><label>Frecuencia</label>
+          <select id="ffreq" onchange="syncField('freq',this.value)"><option value="">—</option><option>Semanal</option><option>Quincenal</option><option>Mensual</option><option>Sin regularidad</option></select>
+        </div>
+      </div>
+      <div class="f"><label>&#x26A0;&#xFE0F; Problemas con el distribuidor</label>
+        <textarea id="fprob" rows="3" oninput="syncField('prob',this.value)" placeholder="No cambia vencidos, llega rota, no visita seguido..."></textarea>
+      </div>
+    </div>
+    <div class="card" style="padding:14px">
+      <div class="ch" style="margin:-14px -14px 14px;border-radius:12px 12px 0 0">&#x1F4DD; Observaciones</div>
+      <div class="f"><label>Notas generales</label><textarea id="fnotas" rows="2" oninput="syncField('notas',this.value)" placeholder="Estado del local, actitud del due&ntilde;o..."></textarea></div>
+      <div class="f"><label>&#x2705; Pr&oacute;xima acci&oacute;n</label><input type="text" id="faccion" placeholder="Ej: Volver con muestra cachapa..." oninput="syncField('accion',this.value)"></div>
+    </div>
+    <button class="btn btn-brand" onclick="startVisit()">Ir al relevamiento &#x2192;</button>
+  </div>
+</div>
+
+<!-- CATS -->
+<div class="sc" id="s-cats">
+  <div class="tb">
+    <button class="tb-bk" onclick="goBackToNew()">&#x2190;</button>
+    <div style="flex:1"><div class="tb-t" id="cats-n">—</div><div class="tb-s">Toc&aacute; una categor&iacute;a</div></div>
+    <button class="tb-btn" onclick="goSum()">Listo &#x2713;</button>
+  </div>
+  <div class="scroll" style="padding-top:10px">
+    <div id="clist"></div>
+
+    <div class="conclusion-box" style="margin-top:14px">
+      <div class="conclusion-title">&#x1F4AC; Conclusi&oacute;n de la visita</div>
+      <div class="buen-cliente-row">
+        <button type="button" id="bc-si" onclick="setBuenCliente('si')" class="bc-tog">&#x2B50; Es buen cliente ITP</button>
+        <button type="button" id="bc-no" onclick="setBuenCliente('no')" class="bc-tog">&#x1F50D; Potencial a desarrollar</button>
+      </div>
+      <textarea id="f-conclusion" placeholder="Ej: Trabaja hace 10 anos con Papagayo, muy buen cliente, casi todo el surtido es ITP. La competencia (Goya) entrega semanal y nosotros quincenal, eso genera quiebres de stock. No compra panela porque no conoce el producto, dejar muestra." oninput="syncField('conclusion',this.value)"></textarea>
+      <div class="conclusion-hint">&#x1F4A1; Ejemplos: diferencias de frecuencia de entrega vs. competencia, brecha de precios, antiguedad de la relacion comercial, motivo por el que no compra alguna categoria, oportunidades detectadas.</div>
+    </div>
+
+    <button class="btn btn-brand" onclick="goSum()" style="margin-top:4px">Ver resumen &#x2192;</button>
+  </div>
+</div>
+
+<!-- CAT DETAIL -->
+<div class="sc" id="s-cd">
+  <div class="tb">
+    <button class="tb-bk" onclick="go('s-cats')">&#x2190;</button>
+    <div style="flex:1"><div class="tb-t" id="cd-n">—</div><div class="tb-s" id="cd-s">—</div></div>
+    <button class="tb-btn" onclick="go('s-cats')">OK &#x2713;</button>
+  </div>
+  <div class="scroll" style="padding:0 0 20px">
+    <div class="sec" id="special-section" style="display:none"></div>
+    <div class="sec"><div class="sec-title">&#x1F3F7;&#xFE0F; Presencia Intertropico / Morixe</div><div id="itp-brands"></div></div>
+    <div class="sec"><div class="sec-title" style="color:var(--green)">&#x1F4B0; Precios ITP en g&oacute;ndola</div><div id="itp-prices"></div></div>
+    <div class="sec"><div class="sec-title" style="color:var(--amber)">&#x1F3EA; Competencia en esta categor&iacute;a</div><div id="comp-list"></div><button class="comp-add" onclick="addComp()">+ Agregar producto competencia</button></div>
+    <div class="sec"><div class="sec-title" style="color:#0369A1">&#x1F4F7; Fotos de g&oacute;ndola</div>
+      <div class="ph-strip" id="ph-strip"><div class="ph-add" onclick="triggerPh()">&#x1F4F7;</div></div>
+      <input type="file" id="ph-input" accept="image/*" capture="environment" style="display:none" onchange="handlePh(event)">
+    </div>
+    <div class="sec"><div class="sec-title" style="color:var(--muted)">&#x1F4DD; Nota</div>
+      <textarea id="cd-nota" rows="2" style="width:100%;font-size:14px;padding:9px;border:1.5px solid var(--border);border-radius:9px;background:transparent;color:var(--text);font-family:'DM Sans',sans-serif;resize:none" oninput="curCatNota(this.value)"></textarea>
+    </div>
+  </div>
+</div>
+
+<!-- SUMMARY -->
+<div class="sc" id="s-sum">
+  <div class="tb">
+    <button class="tb-bk" onclick="go('s-cats')">&#x2190;</button>
+    <div class="tb-t">Resumen de visita</div>
+  </div>
+  <div class="scroll">
+    <div id="sum-content"></div>
+    <button class="btn btn-green" id="btn-cloud" onclick="doSaveCloud()">&#x2601;&#xFE0F; Guardar en Google Sheets</button>
+    <button class="btn btn-accent" onclick="doExportCSV()">&#x2193; Exportar CSV</button>
+    <button class="btn btn-out" onclick="doSaveLocal()">&#x1F4BE; Guardar local y volver</button>
+    <button class="btn btn-red" onclick="doDelete()">Borrar esta visita</button>
+  </div>
+</div>
+
+<!-- DETAIL -->
+<div class="sc" id="s-det">
+  <div class="tb">
+    <button class="tb-bk" onclick="go('s-home')">&#x2190;</button>
+    <div style="flex:1"><div class="tb-t" id="det-n">—</div><div class="tb-s" id="det-sync">—</div></div>
+  </div>
+  <div class="scroll">
+    <div id="det-content"></div>
+    <button class="btn btn-green" id="det-cloud" onclick="doSyncDet()">&#x2601;&#xFE0F; Sincronizar con Sheets</button>
+    <button class="btn btn-accent" onclick="doExportDet()">&#x2193; Exportar CSV</button>
+    <button class="btn btn-out" onclick="doEditDet()">&#x270E; Editar relevamiento</button>
+    <button class="btn btn-red" onclick="doDeleteDet()">Borrar visita</button>
+  </div>
+</div>
+
+<!-- HISTORIAL -->
+<div class="sc" id="s-rd">
+  <div class="tb">
+    <button class="tb-bk" onclick="go('s-home')">&#x2190;</button>
+    <div style="flex:1"><div class="tb-t">Historial de visitas</div></div>
+    <button class="tb-btn" style="margin-right:6px;background:rgba(255,255,255,.15)" onclick="openModal()">&#x1F4C4; Informe</button>
+    <button class="tb-btn" onclick="doSyncAll()">&#x2601;&#xFE0F; Sync</button>
+  </div>
+  <div class="scroll"><div id="rd-content"></div></div>
+</div>
+
+<script>
+var SHEETS = 'https://script.google.com/macros/s/AKfycbxfbb0a3g4TPupLOYWFXHvDDCVlZLIDPFxZAQ16ErdLD5dG9uonqxFLvUMRoquIm7GIQw/exec';
+var STORE_KEY = 'itp_v6';
+
+var CATS = [
+  {id:'yerba',ic:'🧉',n:'Yerba Mate',brands:['Kurupí','Selecta','Pajarito','Colón'],prices:['Yerba 500g','Yerba 1kg'],special_ui:true},
+  {id:'harina',ic:'🫓',n:'Harinas de Maíz',brands:['Harina Morixe (ITP)'],prices:['Harina maíz blanca 1kg','Harina maíz amarilla 1kg','Cachapa 500g'],compSuggest:['PAN','Goya','Campo9','Otra']},
+  {id:'almidon',ic:'🌾',n:'Almidones y harinas',brands:['Almidón yuca Selecta','Harina Maca ITP'],prices:['Almidón yuca 500g','Almidón yuca 1kg']},
+  {id:'cong',ic:'🧊',n:'Congelados',brands:['Pulpas Frugy','Yuca / choclo / ají ITP'],prices:['Pulpa fruta 250g','Yuca congelada 500g','Choclo 500g'],compSuggest:['Goya','América','La Latina','Don Diego'],special_ui:true},
+  {id:'leg',ic:'🫘',n:'Legumbres',brands:['Porotos Selecta','Frijoles Campofresco'],prices:['Porotos / frijoles 500g']},
+  {id:'beb',ic:'🥤',n:'Bebidas',brands:['Pony Malta','Chicha Morada ITP','Jugo Gloria','Inca Kola','Frescolita'],prices:['Malta 330ml','Jugo / refresco 1L']},
+  {id:'snk',ic:'🍟',n:'Snacks',brands:['Snacks ITP (chipa, rosquillas)'],prices:['Snack individual']},
+  {id:'gall',ic:'🍪',n:'Galletas',brands:['Club Social','Ducales','Alfajores Mardel','Doña Pepa'],prices:['Pack galletas']},
+  {id:'cond',ic:'🌶️',n:'Condimentos',brands:['Alacena (mayo/rocoto)','Algarrobina ITP','Ajinomoto'],prices:['Condimento / salsa']},
+  {id:'inf',ic:'🍵',n:'Infusiones',brands:['Plan 30 Días Té Guaraní','Adelgazate'],prices:['Caja 20 saquitos']},
+  {id:'lech',ic:'🥛',n:'Leche',brands:['Vaquita Ecuatoriana (polvo)','Evamilk (evaporada)'],prices:['Leche polvo 250g','Leche evaporada lata']},
+  {id:'pan',ic:'🍯',n:'Panela',brands:['Panela ITP (fraccionada/redonda)'],prices:['Panela 454g']},
+  {id:'past',ic:'🍝',n:'Pastas',brands:['Fideos Campo9'],prices:['Pasta 400g']},
+  {id:'dul',ic:'🍬',n:'Dulces',brands:['Bocadillo guayaba ITP','Miel de caña ITP'],prices:['Dulce típico']},
+  {id:'noal',ic:'🧴',n:'No alimentación',brands:['Agua de Florida Murray','Jabón Rey','Ollas Imusa'],prices:['Producto no alim.']},
+];
+
+// ── STATE ──────────────────────────────────────────────────────────────────
+var visits = [];
+var curV = null;   // current visit being edited
+var curCat = null; // current category being edited
+var detId = null;
+var lbIdx = null;
+var lbCat = null;
+
+function loadV(){
+  try{ visits = JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); }
+  catch(e){ visits = []; }
+}
+
+function saveV(){
+  try{
+    localStorage.setItem(STORE_KEY, JSON.stringify(visits));
+    return true;
+  } catch(e){
+    toast('Error al guardar: ' + e.message);
+    return false;
+  }
+}
+
+function newCatState(){
+  var o = {};
+  CATS.forEach(function(c){
+    var b = {}; c.brands.forEach(function(x){ b[x] = ''; });
+    var p = {}; c.prices.forEach(function(x){ p[x] = ''; });
+    var special = {};
+    if(c.id === 'cong'){
+      special = {
+        pulpaTiene: '',       // si/no
+        pulpaProveedor: '',   // texto: a quien le compra
+        pulpaEsITP: '',       // si/no
+        papaTiene: '',        // si/no
+        papaCompMarca: '',
+        papaCompPrecio: ''
+      };
+    }
+    if(c.id === 'yerba'){
+      special = { clienteKurupi: '' }; // si/no - ya es cliente
+    }
+    o[c.id] = {brands:b, prices:p, comps:[], photos:[], nota:'', special:special};
+  });
+  return o;
+}
+
+// ── TOAST ──────────────────────────────────────────────────────────────────
+function toast(msg, dur){
+  dur = dur || 2500;
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('on');
+  setTimeout(function(){ t.classList.remove('on'); }, dur);
+}
+
+// ── NAV ────────────────────────────────────────────────────────────────────
+function go(id){
+  document.querySelectorAll('.sc').forEach(function(s){ s.classList.remove('on'); });
+  document.getElementById(id).classList.add('on');
+  window.scrollTo(0,0);
+}
+
+// ── GEOLOCATION ────────────────────────────────────────────────────────────
+function getLoc(){
+  var btn = document.getElementById('loc-btn');
+  var res = document.getElementById('loc-res');
+
+  if(!navigator.geolocation){
+    res.style.display='block';
+    res.textContent='GPS no disponible en este navegador';
+    return;
+  }
+
+  btn.textContent = '⏳ Detectando...';
+  btn.disabled = true;
+
+  function onSuccess(pos){
+    var lat = pos.coords.latitude, lng = pos.coords.longitude;
+    btn.textContent = '📍 Detectar ubicación';
+    btn.disabled = false;
+    res.style.display = 'block';
+    res.textContent = '📍 GPS: ' + lat.toFixed(6) + ', ' + lng.toFixed(6) + ' — Buscando dirección...';
+    if(curV){ curV.store.lat = lat; curV.store.lng = lng; }
+    // Reverse geocode with high zoom for exact address-level detail
+    fetch('https://nominatim.openstreetmap.org/reverse?lat='+lat+'&lon='+lng+'&format=json&accept-language=es&zoom=18&addressdetails=1')
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        var a = d.address || {};
+        var street = [a.road, a.house_number].filter(Boolean).join(', ');
+        // Locality: prefer the most specific town/city-level name available
+        var locality = a.suburb || a.neighbourhood || a.quarter || a.city_district || a.town || a.village || a.city || a.municipality || '';
+        var province = a.county || a.state || '';
+        // Build full address: "Calle 123, Localidad" (always include locality)
+        var fullAddr = street || '';
+        if(locality && !fullAddr.toLowerCase().includes(locality.toLowerCase())){
+          fullAddr = fullAddr ? (fullAddr + ', ' + locality) : locality;
+        }
+        if(!fullAddr) fullAddr = d.display_name || (lat.toFixed(5)+', '+lng.toFixed(5));
+
+        res.textContent = '📍 ' + fullAddr;
+
+        var dirEl = document.getElementById('fd');
+        if(dirEl){ dirEl.value = fullAddr; syncField('dir', fullAddr); }
+
+        var zonaEl = document.getElementById('fz');
+        if(zonaEl && !zonaEl.value){
+          var cl=(locality||'').toLowerCase();
+          var cityLow=(a.city||a.town||a.municipality||'').toLowerCase();
+          var countyLow=(a.county||'').toLowerCase();
+          var det='';
+          if(cl.includes('eixample')) det='Barcelona - Eixample';
+          else if(cl.includes('sants')||cl.includes('montju')) det='Barcelona - Sants-Montjuïc';
+          else if(cl.includes('sant mart')||cl.includes('poblenou')||cl.includes('clot')) det='Barcelona - Sant Martí';
+          else if(cl.includes('horta')||cl.includes('guinard')) det='Barcelona - Horta-Guinardó';
+          else if(cl.includes('sant andreu')||cl.includes('sagrera')) det='Barcelona - Sant Andreu';
+          else if(cl.includes('nou barris')||cl.includes('roquetes')) det='Barcelona - Nou Barris';
+          else if(cl.includes('gràcia')||cl.includes('gracia')) det='Barcelona - Gràcia';
+          else if(cl.includes('les corts')||cl.includes('pedralbes')) det='Barcelona - Les Corts';
+          else if(cl.includes('sarrià')||cl.includes('sarria')||cl.includes('gervasi')) det='Barcelona - Sarrià-Sant Gervasi';
+          else if(cl.includes('ciutat vella')||cl.includes('raval')||cl.includes('barceloneta')) det='Barcelona - Ciutat Vella';
+          else if(cl.includes('hospitalet')||cityLow.includes('hospitalet')) det='Hospitalet de Llobregat';
+          else if(cl.includes('badalona')||cityLow.includes('badalona')) det='Badalona';
+          else if(cl.includes('cornell')||cityLow.includes('cornell')) det='Cornellà de Llobregat';
+          else if(cl.includes('santa coloma')||cityLow.includes('santa coloma')) det='Santa Coloma de Gramenet';
+          else if(cl.includes('el prat')||cityLow.includes('prat de llobregat')) det='El Prat de Llobregat';
+          else if(cl.includes('esplugues')||cityLow.includes('esplugues')) det='Esplugues de Llobregat';
+          else if(cl.includes('gavà')||cl.includes('gava')) det='Gavà';
+          else if(cl.includes('viladecans')||cityLow.includes('viladecans')) det='Viladecans';
+          else if(cl.includes('castelldefels')||cityLow.includes('castelldefels')) det='Castelldefels';
+          else if(cl.includes('sant boi')||cityLow.includes('sant boi')) det='Sant Boi de Llobregat';
+          else if(cl.includes('molins de rei')||cityLow.includes('molins de rei')) det='Molins de Rei';
+          else if(cl.includes('terrassa')||cityLow.includes('terrassa')) det='Terrassa';
+          else if(cl.includes('sabadell')||cityLow.includes('sabadell')) det='Sabadell';
+          else if(cl.includes('mataró')||cl.includes('mataro')||cityLow.includes('matar')) det='Mataró';
+          else if(cl.includes('granollers')||cityLow.includes('granollers')) det='Granollers';
+          else if(cl.includes('sant cugat')||cityLow.includes('sant cugat')) det='Sant Cugat del Vallès';
+          else if(cl.includes('cerdanyola')||cityLow.includes('cerdanyola')) det='Cerdanyola del Vallès';
+          else if(cl.includes('mollet')||cityLow.includes('mollet')) det='Mollet del Vallès';
+          else if(cl.includes('ripollet')||cityLow.includes('ripollet')) det='Ripollet';
+          else if(cl.includes('manresa')||cityLow.includes('manresa')) det='Manresa';
+          else if((cl.includes('vic')||cityLow.includes('vic'))&&countyLow.includes('osona')) det='Vic';
+          else if(cl.includes('igualada')||cityLow.includes('igualada')) det='Igualada';
+          else if(cl.includes('vilanova')||cityLow.includes('vilanova')) det='Vilanova i la Geltrú';
+          else if(cl.includes('sitges')||cityLow.includes('sitges')) det='Sitges';
+          else if(cl.includes('berga')||cityLow.includes('berga')) det='Berga';
+          else if(cl.includes('blanes')||cityLow.includes('blanes')) det='Blanes';
+          else if(cl.includes('lloret')||cityLow.includes('lloret')) det='Lloret de Mar';
+          else if(cl.includes('figueres')||cityLow.includes('figueres')) det='Figueres';
+          else if(cl.includes('olot')||cityLow.includes('olot')) det='Olot';
+          else if(cl.includes('roses')||cityLow.includes('roses')) det='Roses';
+          else if(cl.includes('palamós')||cityLow.includes('palam')) det='Palamós';
+          else if(cl.includes('platja')&&cl.includes('aro')) det="Platja d'Aro";
+          else if(cl.includes('salt')&&(countyLow.includes('giron')||cityLow.includes('salt'))) det='Salt';
+          else if(cityLow.includes('girona')||countyLow.includes('giron')) det='Girona ciudad';
+          else if(cl.includes('reus')||cityLow.includes('reus')) det='Reus';
+          else if(cl.includes('salou')||cityLow.includes('salou')) det='Salou';
+          else if(cl.includes('cambrils')||cityLow.includes('cambrils')) det='Cambrils';
+          else if(cl.includes('tortosa')||cityLow.includes('tortosa')) det='Tortosa';
+          else if(cl.includes('vila-seca')||cityLow.includes('vila-seca')) det='Vila-seca';
+          else if(cityLow.includes('tarragona')||countyLow.includes('tarragona')) det='Tarragona ciudad';
+          else if(cityLow.includes('lleida')||cl.includes('lleida')) det='Lleida ciudad';
+          else if(cityLow.includes('barcelona')) det='Barcelona - Eixample';
+          else if(locality) det='Otra localidad';
+          if(det){ zonaEl.value=det; syncField('zona',det); }
+        }
+
+        if(curV){
+          curV.store.geoAddr = fullAddr;
+          curV.store.lat = lat;
+          curV.store.lng = lng;
+          curV.store.dir = fullAddr;
+        }
+        toast('📍 Dirección detectada');
+      })
+      .catch(function(){
+        res.textContent = '📍 ' + lat.toFixed(6) + ', ' + lng.toFixed(6);
+        if(curV){ curV.store.geoAddr = lat.toFixed(6)+', '+lng.toFixed(6); }
+        toast('📍 Coordenadas guardadas');
+      });
+  }
+
+  function onError(err){
+    btn.textContent = '📍 Detectar ubicación';
+    btn.disabled = false;
+    var msg = '';
+    if(err.code === 1) msg = 'Permiso denegado — activá el GPS en Ajustes del móvil';
+    else if(err.code === 2) msg = 'GPS no disponible — intentá en exterior';
+    else if(err.code === 3) msg = 'Tiempo agotado — intentá de nuevo';
+    else msg = 'Error GPS: ' + err.message;
+    res.style.display = 'block';
+    res.textContent = '⚠️ ' + msg;
+    toast(msg, 4000);
+  }
+
+  navigator.geolocation.getCurrentPosition(onSuccess, function(err){
+    if(err.code === 3){
+      navigator.geolocation.getCurrentPosition(onSuccess, onError,
+        {enableHighAccuracy:false, timeout:20000, maximumAge:60000});
+    } else {
+      onError(err);
+    }
+  }, {enableHighAccuracy:true, timeout:10000, maximumAge:0});
+}
+
+// ── NEW VISIT ──────────────────────────────────────────────────────────────
+function syncField(field, value){
+  if(curV && curV.store) curV.store[field] = value;
+}
+
+function goHomeFromNew(){
+  if(curV && curV.store && curV.store.nombre){
+    if(!confirm('Perderás los datos. ¿Continuar?')) return;
+  }
+  curV = null;
+  go('s-home');
+}
+
+function goBackToNew(){
+  if(!curV){ go('s-home'); return; }
+  var s = curV.store;
+  var sv = function(id,val){ var e=document.getElementById(id); if(e) e.value=val||''; };
+  sv('fn', s.nombre); sv('fd', s.dir); sv('fz', s.zona); sv('ft', s.tel);
+  sv('ftp', s.tipo); sv('fsz', s.size); sv('fdist', s.dist);
+  sv('fsat', s.sat); sv('ffreq', s.freq); sv('fprob', s.prob);
+  sv('fnotas', s.notas); sv('faccion', s.accion);
+  if(s.geoAddr){
+    var res=document.getElementById('loc-res');
+    if(res){ res.style.display='block'; res.textContent='Ubicacion: '+s.geoAddr; }
+  }
+  repopulatePapagayoUI();
+  go('s-new');
+}
+
+function goNew(){
+  ['fn','fd','ft','fdist','fprob','fnotas','faccion'].forEach(function(id){
+    var e = document.getElementById(id); if(e) e.value = '';
+  });
+  ['fz','ftp','fsz','fsat','ffreq'].forEach(function(id){
+    var e = document.getElementById(id); if(e) e.value = '';
+  });
+  document.getElementById('loc-res').style.display = 'none';
+  document.getElementById('loc-btn').textContent = 'Detectar ubicación automáticamente';
+  // Init a blank curV so geolocation can store lat/lng
+  curV = {
+    id: Date.now().toString(),
+    synced: false,
+    date: new Date().toLocaleDateString('es-ES'),
+    isoDate: new Date().toISOString().slice(0,10),
+    store: {nombre:'',dir:'',zona:'',tel:'',tipo:'',size:'',dist:'',papagayo:'',otrosDist:[],sat:'',freq:'',prob:'',notas:'',accion:'',lat:null,lng:null,geoAddr:'',buenCliente:'',conclusion:''},
+    cats: newCatState()
+  };
+  go('s-new');
+}
+
+function startVisit(){
+  var nombre = document.getElementById('fn').value.trim();
+  if(!nombre){ alert('Ingresá el nombre de la tienda'); return; }
+  // Update curV store with form values
+  curV.store.nombre  = nombre;
+  curV.store.dir     = document.getElementById('fd').value;
+  curV.store.zona    = document.getElementById('fz').value;
+  curV.store.tel     = document.getElementById('ft').value;
+  curV.store.tipo    = document.getElementById('ftp').value;
+  curV.store.size    = document.getElementById('fsz').value;
+  curV.store.dist    = document.getElementById('fdist').value;
+  curV.store.sat     = document.getElementById('fsat').value;
+  curV.store.freq    = document.getElementById('ffreq').value;
+  curV.store.prob    = document.getElementById('fprob').value;
+  curV.store.notas   = document.getElementById('fnotas').value;
+  curV.store.accion  = document.getElementById('faccion').value;
+  document.getElementById('cats-n').textContent = nombre;
+  renderCatList();
+  go('s-cats');
+}
+
+// ── CAT LIST ───────────────────────────────────────────────────────────────
+function catDone(id){
+  var cs = curV.cats[id]; if(!cs) return false;
+  return Object.values(cs.brands).some(function(v){ return v !== ''; }) ||
+         cs.comps.length > 0 ||
+         Object.values(cs.prices).some(function(v){ return v !== ''; }) ||
+         cs.photos.length > 0 ||
+         !!cs.nota;
+}
+
+function renderCatList(){
+  var el = document.getElementById('clist'); el.innerHTML = '';
+  repopulateConclusion();
+  CATS.forEach(function(cat){
+    var cs = curV.cats[cat.id];
+    var siN = Object.values(cs.brands).filter(function(v){ return v==='si'; }).length;
+    var noN = Object.values(cs.brands).filter(function(v){ return v==='no'; }).length;
+    var cN = cs.comps.length, pN = cs.photos.length;
+    var done = catDone(cat.id);
+    var status = 'Sin relevar';
+    if(done){
+      var parts = [];
+      if(siN) parts.push('ITP: '+siN+' Si');
+      if(noN) parts.push(noN+' No');
+      if(cN) parts.push('Comp: '+cN);
+      if(pN) parts.push('Fotos: '+pN);
+      status = parts.join(' · ') || 'Relevada';
+    }
+    var div = document.createElement('div'); div.className = 'ci';
+    div.innerHTML = '<div class="ci-h"><div class="ci-ic">'+cat.ic+'</div><div class="ci-inf"><div class="ci-n">'+cat.n+'</div><div class="ci-s">'+status+'</div></div><div class="ci-dot '+(done?'cd-ok':'cd-em')+'"></div><div style="font-size:18px;color:var(--border)">›</div></div>';
+    div.onclick = function(){ openCat(cat.id); };
+    el.appendChild(div);
+  });
+}
+
+// ── CAT DETAIL ─────────────────────────────────────────────────────────────
+function openCat(id){
+  curCat = id;
+  var cat = CATS.find(function(c){ return c.id===id; });
+  var cs = curV.cats[id];
+  document.getElementById('cd-n').textContent = cat.ic + ' ' + cat.n;
+  document.getElementById('cd-s').textContent = curV.store.nombre;
+  // Brands
+  var bEl = document.getElementById('itp-brands'); bEl.innerHTML = '';
+  cat.brands.forEach(function(b){
+    var val = cs.brands[b] || '';
+    var row = document.createElement('div'); row.className = 'br';
+    var sid = 'bsi_' + b.replace(/[^a-zA-Z0-9]/g,'_');
+    var nid = 'bno_' + b.replace(/[^a-zA-Z0-9]/g,'_');
+    row.innerHTML = '<div><div class="br-n">'+b+'</div><div class="br-s">Marca ITP</div></div><div class="togs"><button class="tog '+(val==='si'?'t-si':'')+'" id="'+sid+'" onclick="setBrand(\''+b+'\',\'si\')">Si</button><button class="tog '+(val==='no'?'t-no':'')+'" id="'+nid+'" onclick="setBrand(\''+b+'\',\'no\')">No</button></div>';
+    bEl.appendChild(row);
+  });
+  // Prices
+  var pEl = document.getElementById('itp-prices'); pEl.innerHTML = '';
+  cat.prices.forEach(function(line){
+    if(line === '—') return;
+    var val = cs.prices[line] || '';
+    var row = document.createElement('div'); row.className = 'pr-row';
+    var pid = 'p_' + line.replace(/[^a-zA-Z0-9]/g,'_');
+    row.innerHTML = '<div class="pr-lbl">'+line+'</div><input type="number" class="pr-inp" id="'+pid+'" inputmode="decimal" step="0.01" placeholder="—" value="'+val+'" oninput="setPrice(\''+line+'\',this.value)">';
+    pEl.appendChild(row);
+  });
+  renderCompList();
+  renderPhStrip();
+  document.getElementById('cd-nota').value = cs.nota || '';
+  renderSpecial(cat, cs);
+  go('s-cd');
+}
+
+function renderSpecial(cat, cs){
+  var sec = document.getElementById('special-section');
+  if(!cat.special_ui){ sec.style.display='none'; sec.innerHTML=''; return; }
+  sec.style.display='block';
+  var html = '';
+
+  if(cat.id === 'cong'){
+    html += '<div class="sec-title" style="color:#0369A1">&#x1F50E; Relevamiento especifico Congelados</div>';
+
+    html += '<div class="cong-block"><div class="cong-block-title">&#x1F347; Pulpas de fruta</div>';
+    html += '<div class="cong-row"><label>Tiene pulpas en gondola?</label><div style="display:flex;gap:8px">';
+    html += '<button type="button" onclick="setSpecial(' + "'pulpaTiene'" + ',' + "'si'" + ')" id="sp-pulpaTiene-si" class="comp-suggest-btn" style="flex:1' + (cs.special.pulpaTiene==='si'?';background:#DCFCE7;color:#16803C;border-color:#86EFAC':'') + '">Si</button>';
+    html += '<button type="button" onclick="setSpecial(' + "'pulpaTiene'" + ',' + "'no'" + ')" id="sp-pulpaTiene-no" class="comp-suggest-btn" style="flex:1' + (cs.special.pulpaTiene==='no'?';background:#FEE2E2;color:#B91C1C;border-color:#FCA5A5':'') + '">No</button></div></div>';
+    if(cs.special.pulpaTiene === 'si'){
+      html += '<div class="cong-row"><label>A quien le compra las pulpas?</label><input type="text" id="sp-pulpaProveedor" value="' + (cs.special.pulpaProveedor||'') + '" placeholder="Nombre del proveedor..." oninput="setSpecial(' + "'pulpaProveedor'" + ',this.value)"></div>';
+      html += '<div class="cong-row"><label>Esa pulpa es de ITP (Frugy)?</label><div style="display:flex;gap:8px">';
+      html += '<button type="button" onclick="setSpecial(' + "'pulpaEsITP'" + ',' + "'si'" + ')" id="sp-pulpaEsITP-si" class="comp-suggest-btn" style="flex:1' + (cs.special.pulpaEsITP==='si'?';background:#DCFCE7;color:#16803C;border-color:#86EFAC':'') + '">Si, es ITP</button>';
+      html += '<button type="button" onclick="setSpecial(' + "'pulpaEsITP'" + ',' + "'no'" + ')" id="sp-pulpaEsITP-no" class="comp-suggest-btn" style="flex:1' + (cs.special.pulpaEsITP==='no'?';background:#FEE2E2;color:#B91C1C;border-color:#FCA5A5':'') + '">Es otra marca</button></div></div>';
+    }
+    html += '</div>';
+
+    html += '<div class="cong-block"><div class="cong-block-title">&#x1F954; Patatas congeladas</div>';
+    html += '<div class="cong-row"><label>Vende patatas congeladas?</label><div style="display:flex;gap:8px">';
+    html += '<button type="button" onclick="setSpecial(' + "'papaTiene'" + ',' + "'si'" + ')" id="sp-papaTiene-si" class="comp-suggest-btn" style="flex:1' + (cs.special.papaTiene==='si'?';background:#DCFCE7;color:#16803C;border-color:#86EFAC':'') + '">Si</button>';
+    html += '<button type="button" onclick="setSpecial(' + "'papaTiene'" + ',' + "'no'" + ')" id="sp-papaTiene-no" class="comp-suggest-btn" style="flex:1' + (cs.special.papaTiene==='no'?';background:#FEE2E2;color:#B91C1C;border-color:#FCA5A5':'') + '">No</button></div></div>';
+    if(cs.special.papaTiene === 'si'){
+      html += '<div class="cong-row"><label>Marca de la competencia</label><input type="text" id="sp-papaCompMarca" value="' + (cs.special.papaCompMarca||'') + '" placeholder="Ej: McCain, Goya..." oninput="setSpecial(' + "'papaCompMarca'" + ',this.value)"></div>';
+      html += '<div class="cong-row"><label>Precio (EUR)</label><input type="number" inputmode="decimal" step="0.01" id="sp-papaCompPrecio" value="' + (cs.special.papaCompPrecio||'') + '" placeholder="0.00" oninput="setSpecial(' + "'papaCompPrecio'" + ',this.value)"></div>';
+    }
+    html += '</div>';
+
+    html += '<div class="cong-row" style="margin-top:4px"><label style="color:#0369A1;font-weight:700">Posible distribuidor de congelados detectado</label><input type="text" id="sp-distCongelados" value="' + (cs.special.distCongelados||'') + '" placeholder="Nombre del distribuidor de este canal..." oninput="setSpecial(' + "'distCongelados'" + ',this.value)"></div>';
+  }
+
+  if(cat.id === 'yerba'){
+    var active = cs.special.clienteKurupi === 'si';
+    html += '<div class="kurupi-badge' + (active?' active':'') + '">';
+    html += '<input type="checkbox" id="sp-kurupi-check" ' + (active?'checked':'') + ' onchange="setSpecial(' + "'clienteKurupi'" + ', this.checked?' + "'si'" + ':' + "''" + ')" style="width:20px;height:20px">';
+    html += '<div style="flex:1"><div style="font-size:13px;font-weight:700;color:' + (active?'#16803C':'#92400E') + '">Ya es cliente Kurupi</div>';
+    html += '<div style="font-size:11px;color:' + (active?'#16803C':'#92400E') + '">Marcar si ya compra Kurupi - posible entrada de nuevas yerbas ITP a futuro</div></div>';
+    html += '</div>';
+  }
+
+  sec.innerHTML = html;
+}
+
+function setSpecial(field, value){
+  if(!curV || !curCat) return;
+  var cs = curV.cats[curCat];
+  if(!cs.special) cs.special = {};
+  cs.special[field] = value;
+  var cat = CATS.find(function(c){ return c.id === curCat; });
+  renderSpecial(cat, cs);
+  renderCatList();
+}
+
+function setBrand(b, val){
+  var cs = curV.cats[curCat];
+  cs.brands[b] = cs.brands[b] === val ? '' : val;
+  var sid = 'bsi_' + b.replace(/[^a-zA-Z0-9]/g,'_');
+  var nid = 'bno_' + b.replace(/[^a-zA-Z0-9]/g,'_');
+  var si = document.getElementById(sid);
+  var no = document.getElementById(nid);
+  if(si) si.className = 'tog ' + (cs.brands[b]==='si' ? 't-si' : '');
+  if(no) no.className = 'tog ' + (cs.brands[b]==='no' ? 't-no' : '');
+  renderCatList();
+}
+
+function setPrice(line, val){ curV.cats[curCat].prices[line] = val; }
+function curCatNota(val){ curV.cats[curCat].nota = val; }
+
+// ── COMPETITION ────────────────────────────────────────────────────────────
+function renderCompList(){
+  var el = document.getElementById('comp-list'); el.innerHTML = '';
+  var cat = CATS.find(function(c){ return c.id===curCat; });
+
+  // Quick-suggest buttons for known competitor brands (Harinas, Congelados, etc.)
+  if(cat && cat.compSuggest && cat.compSuggest.length){
+    var sugRow = document.createElement('div'); sugRow.className = 'comp-suggest-row';
+    sugRow.innerHTML = '<div style="width:100%;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:2px">Agregar r&aacute;pido</div>';
+    cat.compSuggest.forEach(function(marca){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'comp-suggest-btn';
+      btn.textContent = '+ ' + marca;
+      btn.onclick = function(){ addCompQuick(marca); };
+      sugRow.appendChild(btn);
+    });
+    el.appendChild(sugRow);
+  }
+
+  var comps = curV.cats[curCat].comps || [];
+  comps.forEach(function(c, idx){
+    var d = document.createElement('div'); d.className = 'comp-item';
+    d.innerHTML = '<button class="comp-del" onclick="rmComp('+idx+')">x</button>'+
+      '<div class="two" style="margin-bottom:8px">'+
+      '<div class="mf"><label>Marca</label><input type="text" placeholder="Goya, América..." value="'+(c.marca||'')+'" oninput="upComp('+idx+',\'marca\',this.value)"></div>'+
+      '<div class="mf"><label>Precio (€)</label><input type="number" inputmode="decimal" step="0.01" placeholder="0.00" value="'+(c.precio||'')+'" oninput="upComp('+idx+',\'precio\',this.value)"></div>'+
+      '</div>'+
+      '<div class="mf" style="margin-bottom:8px"><label>Producto</label><input type="text" placeholder="Harina PAN 1kg..." value="'+(c.producto||'')+'" oninput="upComp('+idx+',\'producto\',this.value)"></div>'+
+      '<div class="mf"><label>Obs.</label><input type="text" placeholder="Posición góndola..." value="'+(c.nota||'')+'" oninput="upComp('+idx+',\'nota\',this.value)"></div>';
+    el.appendChild(d);
+  });
+}
+
+function addCompQuick(marca){
+  curV.cats[curCat].comps.push({marca:marca, producto:'', precio:'', nota:''});
+  renderCompList(); renderCatList();
+  setTimeout(function(){
+    var inputs = document.getElementById('comp-list').querySelectorAll('.comp-item:last-child input[type="number"]');
+    if(inputs.length) inputs[0].focus();
+  }, 100);
+}
+function addComp(){
+  curV.cats[curCat].comps.push({marca:'',producto:'',precio:'',nota:''});
+  renderCompList(); renderCatList();
+}
+function rmComp(i){ curV.cats[curCat].comps.splice(i,1); renderCompList(); renderCatList(); }
+function upComp(i,f,v){ curV.cats[curCat].comps[i][f] = v; renderCatList(); }
+
+// ── PHOTOS ─────────────────────────────────────────────────────────────────
+function triggerPh(){ document.getElementById('ph-input').click(); }
+function handlePh(e){
+  var f = e.target.files[0]; if(!f) return;
+  var r = new FileReader();
+  r.onload = function(ev){
+    curV.cats[curCat].photos.push(ev.target.result);
+    renderPhStrip(); renderCatList(); toast('Foto añadida');
+  };
+  r.readAsDataURL(f); e.target.value = '';
+}
+function renderPhStrip(){
+  var s = document.getElementById('ph-strip'); s.innerHTML = '';
+  var photos = curV.cats[curCat].photos || [];
+  photos.forEach(function(src, i){
+    var img = document.createElement('img');
+    img.className = 'ph-th'; img.src = src;
+    img.onclick = function(){ openLb(src, i, curCat); };
+    s.appendChild(img);
+  });
+  var btn = document.createElement('div'); btn.className = 'ph-add'; btn.textContent = 'Foto';
+  btn.onclick = triggerPh; s.appendChild(btn);
+}
+function openLb(src, i, cat){ lbIdx=i; lbCat=cat; document.getElementById('lb-img').src=src; document.getElementById('lb').classList.add('on'); }
+function closeLb(){ document.getElementById('lb').classList.remove('on'); lbIdx=null; lbCat=null; }
+function delPhoto(){
+  if(lbIdx===null||!lbCat) return;
+  curV.cats[lbCat].photos.splice(lbIdx,1);
+  closeLb(); renderPhStrip(); renderCatList(); toast('Foto eliminada');
+}
+
+// ── SUMMARY ────────────────────────────────────────────────────────────────
+function goSum(){ renderSum(curV, 'sum-content'); go('s-sum'); }
+
+function renderSum(v, cid){
+  var si=[], no=[], allC=[], allP=[];
+  CATS.forEach(function(cat){
+    var cs = v.cats[cat.id]; if(!cs) return;
+    cat.brands.forEach(function(b){
+      if(cs.brands[b]==='si') si.push({cat:cat.n,b:b});
+      else if(cs.brands[b]==='no') no.push({cat:cat.n,b:b});
+    });
+    cs.comps.forEach(function(c){ if(c.marca||c.producto) allC.push({cat:cat.n,marca:c.marca,producto:c.producto,precio:c.precio,nota:c.nota}); });
+    cat.prices.forEach(function(l){ if(cs.prices[l]) allP.push({cat:cat.n,l:l,p:cs.prices[l]}); });
+  });
+  var allPh = [];
+  CATS.forEach(function(cat){ (v.cats[cat.id]&&v.cats[cat.id].photos||[]).forEach(function(s){ allPh.push({cat:cat.n,src:s}); }); });
+  var sb = v.synced ? '<span class="pill pg">Nube</span>' : '<span class="pill pa">Local</span>';
+  var mapL = v.store.lat ? '<a href="https://www.google.com/maps?q='+v.store.lat+','+v.store.lng+'" target="_blank" style="color:#1D4ED8;font-size:11px">Ver en mapa</a>' : '';
+  var h = '';
+  h += '<div class="sum-hero"><div class="sum-n">'+v.store.nombre+'</div>';
+  h += '<div class="sum-m">'+[v.store.dir||v.store.geoAddr,v.store.zona].filter(Boolean).join(' · ')+'</div>';
+  if(v.store.dist) h += '<div class="sum-m">Dist: '+v.store.dist+(v.store.sat?' · '+v.store.sat:'')+'</div>';
+  if(v.store.papagayo) h += '<div class="sum-m">Papagayo: <strong style="color:'+(v.store.papagayo==='si'?'#16803C':'#B91C1C')+'">'+( v.store.papagayo==='si'?'✓ Sí':'✗ No')+'</strong></div>';
+  if(v.store.otrosDist&&v.store.otrosDist.filter(Boolean).length) h += '<div class="sum-m">Otros dist: '+v.store.otrosDist.filter(Boolean).join(', ')+'</div>';
+  if(v.store.lat) h += '<div style="margin-top:4px">'+mapL+'</div>';
+  h += '<div style="margin-top:8px">'+sb+'</div></div>';
+  h += '<div class="st4">';
+  h += '<div class="stc"><div class="stc-v" style="color:var(--green)">'+si.length+'</div><div class="stc-l">ITP presentes</div></div>';
+  h += '<div class="stc"><div class="stc-v" style="color:var(--red)">'+no.length+'</div><div class="stc-l">ITP ausentes</div></div>';
+  h += '<div class="stc"><div class="stc-v" style="color:var(--amber)">'+allC.length+'</div><div class="stc-l">Competencia</div></div>';
+  h += '<div class="stc"><div class="stc-v">'+allPh.length+'</div><div class="stc-l">Fotos</div></div>';
+  h += '</div>';
+  if(v.store.prob) h += '<div class="wbox"><div class="wt">Problema distribuidor</div><div class="iv">'+v.store.prob+'</div></div>';
+  if(v.store.accion) h += '<div class="abox"><div class="at">Próxima acción</div><div class="iv">'+v.store.accion+'</div></div>';
+  if(si.length){
+    var bc={};
+    si.forEach(function(x){ if(!bc[x.cat])bc[x.cat]=[]; bc[x.cat].push(x.b); });
+    h += '<div class="ibox"><div class="il">ITP presentes</div>';
+    Object.keys(bc).forEach(function(cat){ h += '<div style="font-size:12px;margin-bottom:3px"><strong>'+cat+':</strong> '+bc[cat].join(', ')+'</div>'; });
+    h += '</div>';
+  }
+  if(allP.length){
+    h += '<div class="ibox"><div class="il">Precios ITP</div>';
+    allP.forEach(function(p){ h += '<div style="font-size:12px;margin-bottom:3px;display:flex;justify-content:space-between"><span>'+p.cat+' · '+p.l+'</span><span style="font-weight:700;color:var(--green)">€'+p.p+'</span></div>'; });
+    h += '</div>';
+  }
+  if(allC.length){
+    h += '<div class="ibox"><div class="il">Competencia</div>';
+    allC.forEach(function(c){ h += '<div style="font-size:12px;margin-bottom:4px;padding-bottom:4px;border-bottom:1px solid var(--border)"><span style="font-weight:700;color:var(--amber)">'+(c.marca||'—')+'</span>'+(c.producto?' · '+c.producto:'')+(c.precio?' € '+c.precio:'')+' <span style="color:var(--muted)">'+c.cat+'</span>'+(c.nota?'<br><span style="color:var(--muted)">'+c.nota+'</span>':'')+'</div>'; });
+    h += '</div>';
+  }
+  if(v.store.buenCliente) h += '<div class="ibox" style="background:'+(v.store.buenCliente==='si'?'#F0FDF4':'#FFFBEB')+'"><div class="il">'+(v.store.buenCliente==='si'?'⭐ Buen cliente ITP':'🔍 Potencial a desarrollar')+'</div></div>';
+  if(v.store.conclusion) h += '<div class="ibox" style="background:#FFFBEB;border-color:#FCD34D"><div class="il" style="color:#92400E">💬 Conclusión de la visita</div><div class="iv">'+v.store.conclusion+'</div></div>';
+  if(v.store.notas) h += '<div class="ibox"><div class="il">Notas generales</div><div class="iv">'+v.store.notas+'</div></div>';
+  document.getElementById(cid).innerHTML = h;
+}
+
+// ── SAVE LOCAL ─────────────────────────────────────────────────────────────
+async function doSaveLocal(){
+  if(!curV){ toast('Error: sin visita activa'); return; }
+  var idx = visits.findIndex(function(v){ return v.id === curV.id; });
+  if(idx >= 0) visits[idx] = curV; else visits.unshift(curV);
+  saveV();
+  var savedId = curV.id;
+  curV = null;
+  renderHome();
+  go('s-home');
+  toast('Guardado local', 1500);
+  // Save to Supabase in background (por id, no por posicion)
+  var v = visits.find(function(x){ return x.id === savedId; });
+  if(!v) return;
+  var ok = await sbSave(v);
+  if(ok){ v.synced = true; saveV(); renderHome(); toast('Guardado en la nube', 2000); }
+  else { toast('Guardado en el telefono. Nube: ' + SB_LAST_ERR, 6000); }
+}
+
+// ── SAVE CLOUD ─────────────────────────────────────────────────────────────
+function buildRows(v){
+  var rows = [];
+  var base = [v.isoDate, v.store.nombre, v.store.dir||v.store.geoAddr||'', v.store.zona||'',
+              v.store.tel||'', v.store.tipo||'', v.store.size||'', v.store.dist||'',
+              v.store.papagayo||'', (v.store.otrosDist||[]).filter(Boolean).join(', '),
+              v.store.sat||'', v.store.freq||'', v.store.prob||'', v.store.notas||'',
+              v.store.accion||'', v.store.lat||'', v.store.lng||''];
+  CATS.forEach(function(cat){
+    var cs = v.cats[cat.id]; if(!cs) return;
+    cat.brands.forEach(function(b){ if(cs.brands[b]) rows.push(['ITP'].concat(base).concat([cat.n, b, cs.brands[b], '', '', '', ''])); });
+    cat.prices.forEach(function(l){ if(cs.prices[l]) rows.push(['PRECIO'].concat(base).concat([cat.n, '', '', l, cs.prices[l], '', ''])); });
+    cs.comps.forEach(function(c){ if(c.marca||c.producto) rows.push(['COMP'].concat(base).concat([cat.n, '', '', '', '', c.marca||'', c.producto||'', c.precio||'', c.nota||''])); });
+  });
+  return rows;
+}
+
+async function pushToSheets(v){
+  var rows = buildRows(v);
+  if(!rows.length) return true; // nothing to push but that's ok
+  try{
+    await fetch(SHEETS, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({action:'save_rows', rows:rows})
+    });
+    return true;
+  } catch(e){
+    return false;
+  }
+}
+
+async function doSaveCloud(){
+  if(!curV){ toast('Error: sin visita activa'); return; }
+  // First save locally
+  var idx = visits.findIndex(function(v){ return v.id === curV.id; });
+  if(idx >= 0) visits[idx] = curV; else visits.unshift(curV);
+  saveV();
+  toast('Enviando a Google Sheets...', 4000);
+  var ok = await pushToSheets(curV);
+  // no-cors always returns ok=true (can't read response), mark as synced
+  curV.synced = true;
+  var idx2 = visits.findIndex(function(v){ return v.id === curV.id; });
+  if(idx2 >= 0) visits[idx2] = curV;
+  saveV();
+  renderHome();
+  toast('Guardado en Sheets y local', 3000);
+  var saved = curV;
+  curV = null;
+  go('s-home');
+}
+
+async function doSyncDet(){
+  var v = visits.find(function(v){ return v.id === detId; }); if(!v) return;
+  toast('Sincronizando...', 3000);
+  await pushToSheets(v);
+  v.synced = true;
+  saveV(); renderHome();
+  document.getElementById('det-sync').textContent = 'Sincronizado con Sheets';
+  toast('Sincronizado', 2000);
+  renderSum(v, 'det-content');
+}
+
+async function doSyncAll(){
+  var pending = visits.filter(function(v){ return !v.synced; });
+  if(!pending.length){ toast('Todo sincronizado'); return; }
+  toast('Sincronizando ' + pending.length + ' visitas...', 5000);
+  for(var i=0; i<pending.length; i++){
+    await pushToSheets(pending[i]);
+    pending[i].synced = true;
+  }
+  saveV(); renderHome(); renderRd();
+  toast(pending.length + ' visitas sincronizadas', 3000);
+}
+
+// ── DELETE ─────────────────────────────────────────────────────────────────
+function doDelete(){
+  if(!confirm('Borrar esta visita?')) return;
+  if(curV) visits = visits.filter(function(v){ return v.id !== curV.id; });
+  saveV(); curV = null; renderHome(); go('s-home');
+}
+function doDeleteDet(){
+  if(!confirm('Borrar esta visita?')) return;
+  visits = visits.filter(function(v){ return v.id !== detId; });
+  saveV(); renderHome(); go('s-home');
+}
+
+// ── EDIT ───────────────────────────────────────────────────────────────────
+function doEditDet(){
+  var v = visits.find(function(v){ return v.id === detId; }); if(!v) return;
+  curV = JSON.parse(JSON.stringify(v)); curV.synced = false;
+  document.getElementById('fn').value = v.store.nombre;
+  document.getElementById('fd').value = v.store.dir || '';
+  document.getElementById('fz').value = v.store.zona || '';
+  document.getElementById('ft').value = v.store.tel || '';
+  document.getElementById('ftp').value = v.store.tipo || '';
+  document.getElementById('fsz').value = v.store.size || '';
+  document.getElementById('fdist').value = v.store.dist || '';
+  document.getElementById('fsat').value = v.store.sat || '';
+  document.getElementById('ffreq').value = v.store.freq || '';
+  document.getElementById('fprob').value = v.store.prob || '';
+  document.getElementById('fnotas').value = v.store.notas || '';
+  document.getElementById('faccion').value = v.store.accion || '';
+  document.getElementById('cats-n').textContent = v.store.nombre;
+  renderCatList(); go('s-cats');
+}
+
+// ── CSV EXPORT ─────────────────────────────────────────────────────────────
+function buildCSV(v){
+  var rows = [['Tipo','Fecha','Tienda','Dirección','Zona','Tel','Tipo local','Tamaño','Distribuidor','Satisfacción','Frecuencia','Problema dist.','Notas','Próxima acción','Lat','Lng','Categoría','Marca ITP','Presencia','Línea precio','Precio ITP','Marca comp.','Producto comp.','Precio comp.','Obs.']];
+  var base = [v.isoDate, v.store.nombre, v.store.dir||'', v.store.zona||'', v.store.tel||'', v.store.tipo||'', v.store.size||'', v.store.dist||'', v.store.sat||'', v.store.freq||'', v.store.prob||'', v.store.notas||'', v.store.accion||'', v.store.lat||'', v.store.lng||''];
+  CATS.forEach(function(cat){
+    var cs = v.cats[cat.id]; if(!cs) return;
+    cat.brands.forEach(function(b){ if(cs.brands[b]) rows.push(['ITP'].concat(base).concat([cat.n, b, cs.brands[b], '', '', '', '', ''])); });
+    cat.prices.forEach(function(l){ if(cs.prices[l]) rows.push(['PRECIO'].concat(base).concat([cat.n, '', '', l, cs.prices[l], '', '', ''])); });
+    cs.comps.forEach(function(c){ if(c.marca||c.producto) rows.push(['COMP'].concat(base).concat([cat.n, '', '', '', '', c.marca||'', c.producto||'', c.precio||'', c.nota||''])); });
+  });
+  return rows.map(function(r){ return r.map(function(v){ return '"'+(v||'').toString().replace(/"/g,'""')+'"'; }).join(','); }).join('\n');
+}
+function doExp(v){
+  var csv = '\uFEFF' + buildCSV(v);
+  var blob = new Blob([csv], {type:'text/csv;charset=utf-8'});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = 'relevamiento_' + (v.store.nombre||'tienda').replace(/\s+/g,'_') + '_' + v.date.replace(/\//g,'-') + '.csv';
+  a.click(); URL.revokeObjectURL(url);
+}
+function doExportCSV(){ if(curV) doExp(curV); }
+function doExportDet(){ var v=visits.find(function(v){ return v.id===detId; }); if(v) doExp(v); }
+
+// ── HOME ───────────────────────────────────────────────────────────────────
+function renderHome(){
+  loadV();
+  var sy = visits.filter(function(v){ return v.synced; }).length;
+  var pe = visits.filter(function(v){ return !v.synced; }).length;
+  document.getElementById('ht').textContent = visits.length;
+  document.getElementById('hs').textContent = sy;
+  document.getElementById('hp').textContent = pe;
+  var bn = document.getElementById('banner');
+  if(pe > 0){ bn.style.display='flex'; bn.className='banner bn-pend'; bn.textContent = pe + ' visita' + (pe>1?'s':'') + ' sin sincronizar'; }
+  else if(visits.length > 0){ bn.style.display='flex'; bn.className='banner bn-ok'; bn.textContent = 'Todo sincronizado con Google Sheets'; }
+  else bn.style.display = 'none';
+  var list = document.getElementById('vlist');
+  if(!visits.length){
+    list.innerHTML = '<div class="empty"><div style="font-size:40px;margin-bottom:10px">🏪</div><div style="font-size:14px;font-weight:500">Sin visitas aún</div><div style="font-size:12px;margin-top:4px">Tocá Nueva visita para empezar</div></div>';
+    return;
+  }
+  list.innerHTML = '';
+  visits.forEach(function(v){
+    var si=0, no=0, comp=0;
+    CATS.forEach(function(cat){ var cs=v.cats[cat.id]; if(!cs)return; Object.values(cs.brands).forEach(function(val){ if(val==='si')si++; else if(val==='no')no++; }); comp+=cs.comps.length; });
+    var item = document.createElement('div'); item.className = 'vi';
+    item.innerHTML = '<div class="vdot '+(v.synced?'dok':'dpend')+'"></div>'+
+      '<div style="flex:1"><div class="vn">'+v.store.nombre+'</div>'+
+      '<div class="vm">'+[v.store.zona,v.date].filter(Boolean).join(' · ')+(v.store.dist?' · '+v.store.dist:'')+'</div>'+
+      '<div class="pills">'+(si>0?'<span class="pill pg">ITP '+si+'</span>':'')+(no>0?'<span class="pill pr">No '+no+'</span>':'')+(comp>0?'<span class="pill pa">Comp '+comp+'</span>':'')+(v.store.prob?'<span class="pill pr">Dist!</span>':'')+(v.synced?'<span class="pill pg">Nube</span>':'<span class="pill pa">Local</span>')+'</div>'+
+      '</div><div style="font-size:20px;color:var(--border)">›</div>';
+    item.onclick = function(){ openDet(v.id); };
+    list.appendChild(item);
+  });
+}
+
+function openDet(id){
+  detId = id;
+  var v = visits.find(function(v){ return v.id===id; }); if(!v) return;
+  document.getElementById('det-n').textContent = v.store.nombre;
+  document.getElementById('det-sync').textContent = v.synced ? 'Sincronizado con Sheets' : 'Sin sincronizar';
+  document.getElementById('det-cloud').textContent = v.synced ? 'Re-sincronizar' : 'Sincronizar con Sheets';
+  renderSum(v, 'det-content'); go('s-det');
+}
+
+// ── HISTORIAL / RESUMEN DIA ─────────────────────────────────────────────────
+function goRd(){ renderRd(); go('s-rd'); }
+function renderRd(){
+  var dates = [...new Set(visits.map(function(v){ return v.isoDate||v.date; }))].sort().reverse();
+  var el = document.getElementById('rd-content');
+  if(!visits.length){ el.innerHTML='<div class="empty"><div style="font-size:40px;margin-bottom:10px">📊</div><div style="font-size:14px;font-weight:500">Sin visitas aún</div></div>'; return; }
+  var h = '';
+  dates.forEach(function(date){
+    var dv = visits.filter(function(v){ return (v.isoDate||v.date)===date; });
+    if(!dv.length) return;
+    var tSi=0, tNo=0, tC=0, probs=[], acs=[];
+    dv.forEach(function(v){
+      CATS.forEach(function(cat){ var cs=v.cats[cat.id]; if(!cs)return; Object.values(cs.brands).forEach(function(val){ if(val==='si')tSi++; else if(val==='no')tNo++; }); tC+=cs.comps.length; });
+      if(v.store.prob) probs.push({t:v.store.nombre,p:v.store.prob});
+      if(v.store.accion) acs.push({t:v.store.nombre,a:v.store.accion});
+    });
+    var sy = dv.filter(function(v){ return v.synced; }).length;
+    h += '<div class="dh"><div class="dt">'+date+(date===new Date().toISOString().slice(0,10)?' (hoy)':'')+'</div><div class="dm">'+dv.length+' tiendas · '+sy+'/'+dv.length+' en nube</div></div>';
+    h += '<div class="dstats"><div class="dsc"><div class="dsc-v" style="color:var(--green)">'+tSi+'</div><div class="dsc-l">ITP presentes</div></div><div class="dsc"><div class="dsc-v" style="color:var(--red)">'+tNo+'</div><div class="dsc-l">ITP ausentes</div></div><div class="dsc"><div class="dsc-v" style="color:var(--amber)">'+tC+'</div><div class="dsc-l">Competencia</div></div></div>';
+    h += '<div class="ibox" style="margin-bottom:8px"><div class="il">Tiendas</div>';
+    dv.forEach(function(v){ var si=0,no=0; CATS.forEach(function(cat){ var cs=v.cats[cat.id];if(!cs)return;Object.values(cs.brands).forEach(function(val){if(val==='si')si++;else if(val==='no')no++;}); }); h+='<div style="font-size:12px;margin-bottom:4px;padding-bottom:4px;border-bottom:1px solid var(--border)">'+(v.synced?'Nube':'Local')+' <strong>'+v.store.nombre+'</strong> · '+(v.store.zona||'—')+' · '+(v.store.dist||'—')+' ITP:'+si+'/'+no+(v.store.prob?' ⚠️':'')+'</div>'; });
+    h += '</div>';
+    if(probs.length){ h+='<div class="wbox" style="margin-bottom:8px"><div class="wt">Problemas distribuidor</div>'; probs.forEach(function(p){ h+='<div style="font-size:12px;margin-top:4px"><strong>'+p.t+':</strong> '+p.p+'</div>'; }); h+='</div>'; }
+    if(acs.length){ h+='<div class="abox" style="margin-bottom:8px"><div class="at">Próximas acciones</div>'; acs.forEach(function(a){ h+='<div style="font-size:12px;margin-top:4px"><strong>'+a.t+':</strong> '+a.a+'</div>'; }); h+='</div>'; }
+  });
+  el.innerHTML = h;
+}
+
+// ── MODAL INFORME ──────────────────────────────────────────────────────────
+function openModal(){
+  qDate('semana');
+  document.getElementById('inf-modal').classList.add('on');
+}
+function closeModal(e){
+  if(e && e.target !== document.getElementById('inf-modal')) return;
+  document.getElementById('inf-modal').classList.remove('on');
+}
+function qDate(p){
+  var today = new Date();
+  var fmt = function(d){ return d.toISOString().slice(0,10); };
+  var desde, hasta;
+  if(p==='hoy'){ desde=hasta=fmt(today); }
+  else if(p==='ayer'){ var y=new Date(today); y.setDate(y.getDate()-1); desde=hasta=fmt(y); }
+  else if(p==='semana'){ var mon=new Date(today); mon.setDate(today.getDate()-today.getDay()+(today.getDay()===0?-6:1)); desde=fmt(mon); hasta=fmt(today); }
+  else{ var ds=visits.map(function(v){ return v.isoDate||''; }).filter(Boolean).sort(); desde=ds[0]||fmt(today); hasta=fmt(today); }
+  document.getElementById('inf-desde').value=desde;
+  document.getElementById('inf-hasta').value=hasta;
+  updPrev();
+}
+function updPrev(){
+  var desde=document.getElementById('inf-desde').value;
+  var hasta=document.getElementById('inf-hasta').value;
+  if(!desde||!hasta) return;
+  var n=visits.filter(function(v){ var d=v.isoDate||''; return d>=desde&&d<=hasta; }).length;
+  var prev=document.getElementById('inf-prev');
+  if(n===0){ prev.textContent='Sin visitas en ese período'; prev.style.color='var(--red)'; }
+  else{ prev.textContent=n+' visita'+(n>1?'s':'')+' encontrada'+(n>1?'s':''); prev.style.color='var(--green)'; }
+}
+function confirmInforme(){
+  var desde=document.getElementById('inf-desde').value;
+  var hasta=document.getElementById('inf-hasta').value;
+  if(!desde||!hasta){ toast('Seleccioná las fechas'); return; }
+  var arr=visits.filter(function(v){ var d=v.isoDate||''; return d>=desde&&d<=hasta; });
+  if(!arr.length){ toast('Sin visitas en ese período'); return; }
+  document.getElementById('inf-modal').classList.remove('on');
+  genInforme(arr, desde, hasta);
+}
+
+// ── INFORME COMPLETO ────────────────────────────────────────────────────────
+function genInforme(arr, desde, hasta){
+  toast('Generando informe...', 3000);
+  var tSi=0, tNo=0, tC=0, zonas={}, dists={}, distProbs=[], acciones=[], compItems=[], prices=[], catPres={};
+  CATS.forEach(function(c){ catPres[c.n]={si:0,no:0,comp:[]}; });
+
+  // Papagayo / distribuidores analysis
+  var papSi=0, papNo=0, papSinDato=0;
+  var otrosDistCount={};
+  var freqCount={};
+  var satCount={'Muy contento':0,'Contento':0,'Regular':0,'Insatisfecho':0};
+  var satScore=0, satTotal=0;
+  var problemTiendas=[]; var buenClientes=[]; var conclusiones=[];
+
+  // Price benchmark per category/line: { catName_line: {itp:[], comp:[{marca,precio}]} }
+  var priceBenchmark={};
+
+  arr.forEach(function(v){
+    var z=v.store.zona||'Sin zona'; zonas[z]=(zonas[z]||0)+1;
+    var d=v.store.dist||'Sin distribuidor'; dists[d]=(dists[d]||0)+1;
+
+    // Papagayo tracking
+    if(v.store.papagayo==='si') papSi++;
+    else if(v.store.papagayo==='no') papNo++;
+    else papSinDato++;
+
+    // Otros distribuidores (when not Papagayo, or additional)
+    if(v.store.otrosDist && v.store.otrosDist.length){
+      v.store.otrosDist.filter(Boolean).forEach(function(od){
+        otrosDistCount[od] = (otrosDistCount[od]||0)+1;
+      });
+    }
+    // If not Papagayo, count the main distributor as "otro"
+    if(v.store.papagayo==='no' && v.store.dist){
+      otrosDistCount[v.store.dist] = (otrosDistCount[v.store.dist]||0)+1;
+    }
+
+    // Frequency tracking
+    if(v.store.freq) freqCount[v.store.freq] = (freqCount[v.store.freq]||0)+1;
+
+    // Satisfaction tracking
+    if(v.store.sat && satCount.hasOwnProperty(v.store.sat)){
+      satCount[v.store.sat]++;
+      satTotal++;
+      var scoreMap = {'Muy contento':100,'Contento':75,'Regular':50,'Insatisfecho':0};
+      satScore += scoreMap[v.store.sat];
+    }
+
+    if(v.store.prob){
+      distProbs.push({tienda:v.store.nombre,zona:v.store.zona||'—',dist:v.store.dist||'—',sat:v.store.sat||'—',freq:v.store.freq||'—',papagayo:v.store.papagayo||'',prob:v.store.prob,fecha:v.isoDate||v.date});
+      problemTiendas.push(v.store.nombre);
+    }
+    if(v.store.accion) acciones.push({tienda:v.store.nombre,accion:v.store.accion,fecha:v.isoDate||v.date});
+    if(v.store.buenCliente==='si') buenClientes.push({tienda:v.store.nombre,zona:v.store.zona||'—',dist:v.store.dist||'—',conclusion:v.store.conclusion||''});
+    if(v.store.conclusion) conclusiones.push({tienda:v.store.nombre,zona:v.store.zona||'—',fecha:v.isoDate||v.date,texto:v.store.conclusion});
+
+    CATS.forEach(function(cat){
+      var cs=v.cats[cat.id];if(!cs)return;
+      cat.brands.forEach(function(b){
+        if(cs.brands[b]==='si'){tSi++;catPres[cat.n].si++;}
+        else if(cs.brands[b]==='no'){tNo++;catPres[cat.n].no++;}
+      });
+      cat.prices.forEach(function(l){
+        if(cs.prices[l]){
+          prices.push({tienda:v.store.nombre,zona:v.store.zona||'—',cat:cat.n,linea:l,precio:cs.prices[l],fecha:v.isoDate||v.date});
+          var key = cat.n + ' — ' + l;
+          if(!priceBenchmark[key]) priceBenchmark[key] = {itp:[], comp:[]};
+          priceBenchmark[key].itp.push(parseFloat(cs.prices[l]));
+        }
+      });
+      cs.comps.forEach(function(c2){
+        if(c2.marca||c2.producto){
+          tC++;catPres[cat.n].comp.push(c2.marca||'—');
+          compItems.push({tienda:v.store.nombre,zona:v.store.zona||'—',cat:cat.n,marca:c2.marca||'',producto:c2.producto||'',precio:c2.precio||'',nota:c2.nota||'',fecha:v.isoDate||v.date});
+          if(c2.precio){
+            // Try to match this comp item to a price benchmark key by category
+            var matchKey = Object.keys(priceBenchmark).filter(function(k){ return k.indexOf(cat.n+' —')===0; })[0];
+            if(!matchKey){ matchKey = cat.n + ' — general'; if(!priceBenchmark[matchKey]) priceBenchmark[matchKey]={itp:[],comp:[]}; }
+            priceBenchmark[matchKey].comp.push({marca:c2.marca||'—', precio:parseFloat(c2.precio), tienda:v.store.nombre});
+          }
+        }
+      });
+    });
+  });
+
+  var pct=(tSi+tNo)>0?Math.round(tSi/(tSi+tNo)*100):0;
+  var fmt=function(iso){var p=iso.split('-');return p[2]+'/'+p[1]+'/'+p[0];};
+  var rLabel=desde===hasta?fmt(desde):fmt(desde)+' al '+fmt(hasta);
+  var gDate=new Date().toLocaleDateString('es-ES',{day:'2-digit',month:'long',year:'numeric'});
+
+  var totalTiendas = arr.length;
+  var papPct = totalTiendas>0 ? Math.round(papSi/totalTiendas*100) : 0;
+  var papNoPct = totalTiendas>0 ? Math.round(papNo/totalTiendas*100) : 0;
+  var satPct = satTotal>0 ? Math.round(satScore/satTotal) : 0;
+
+  // ── PAPAGAYO DONUT CHART (SVG) ──────────────────────────────────────────
+  function donutSVG(siVal, noVal, sinVal, total, colorSi, colorNo, colorSin){
+    if(total===0) return '<div style="text-align:center;color:#9CA3AF;font-size:12px;padding:30px 0">Sin datos</div>';
+    var r=70, cx=90, cy=90, circumference=2*Math.PI*r;
+    var siLen = (siVal/total)*circumference;
+    var noLen = (noVal/total)*circumference;
+    var sinLen = (sinVal/total)*circumference;
+    var svg = '<svg width="180" height="180" viewBox="0 0 180 180">';
+    svg += '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="#F3F4F6" stroke-width="24"/>';
+    var offset=0;
+    if(siVal>0){
+      svg += '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+colorSi+'" stroke-width="24" stroke-dasharray="'+siLen+' '+(circumference-siLen)+'" stroke-dashoffset="'+(-offset)+'" transform="rotate(-90 '+cx+' '+cy+')"/>';
+      offset += siLen;
+    }
+    if(noVal>0){
+      svg += '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+colorNo+'" stroke-width="24" stroke-dasharray="'+noLen+' '+(circumference-noLen)+'" stroke-dashoffset="'+(-offset)+'" transform="rotate(-90 '+cx+' '+cy+')"/>';
+      offset += noLen;
+    }
+    if(sinVal>0){
+      svg += '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+colorSin+'" stroke-width="24" stroke-dasharray="'+sinLen+' '+(circumference-sinLen)+'" stroke-dashoffset="'+(-offset)+'" transform="rotate(-90 '+cx+' '+cy+')"/>';
+    }
+    svg += '<text x="'+cx+'" y="'+(cy-4)+'" text-anchor="middle" font-size="28" font-weight="700" fill="#111827">'+Math.round(siVal/total*100)+'%</text>';
+    svg += '<text x="'+cx+'" y="'+(cy+16)+'" text-anchor="middle" font-size="11" fill="#6B7280">con Papagayo</text>';
+    svg += '</svg>';
+    return svg;
+  }
+
+  var papDonut = donutSVG(papSi, papNo, papSinDato, totalTiendas, '#16803C', '#B91C1C', '#D1D5DB');
+
+  // ── SATISFACTION BAR CHART ──────────────────────────────────────────────
+  function satBarChart(){
+    var labels = ['Muy contento','Contento','Regular','Insatisfecho'];
+    var colors = ['#16803C','#65A30D','#F59E0B','#B91C1C'];
+    var maxVal = Math.max.apply(null, labels.map(function(l){ return satCount[l]; })) || 1;
+    var html = '<div style="display:flex;flex-direction:column;gap:10px">';
+    labels.forEach(function(l,i){
+      var val = satCount[l];
+      var widthPct = totalTiendas>0 ? Math.round(val/totalTiendas*100) : 0;
+      html += '<div>';
+      html += '<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="font-weight:600">'+l+'</span><span style="font-weight:700;color:'+colors[i]+'">'+val+' tienda'+(val!==1?'s':'')+' ('+widthPct+'%)</span></div>';
+      html += '<div style="background:#F3F4F6;border-radius:6px;height:14px;overflow:hidden"><div style="background:'+colors[i]+';height:14px;border-radius:6px;width:'+widthPct+'%;transition:width .3s"></div></div>';
+      html += '</div>';
+    });
+    html += '</div>';
+    return html;
+  }
+
+  // ── DISTRIBUTOR PIE LEGEND ────────────────────────────────────────────
+  var distPapText = '';
+  distPapText += '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><div style="width:14px;height:14px;border-radius:3px;background:#16803C;flex-shrink:0"></div><div style="font-size:13px"><strong>'+papSi+' tiendas ('+papPct+'%)</strong> atendidas por Papagayo</div></div>';
+  distPapText += '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><div style="width:14px;height:14px;border-radius:3px;background:#B91C1C;flex-shrink:0"></div><div style="font-size:13px"><strong>'+papNo+' tiendas ('+papNoPct+'%)</strong> NO atendidas por Papagayo</div></div>';
+  if(papSinDato>0) distPapText += '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><div style="width:14px;height:14px;border-radius:3px;background:#D1D5DB;flex-shrink:0"></div><div style="font-size:13px;color:#6B7280"><strong>'+papSinDato+' tiendas</strong> sin dato registrado</div></div>';
+
+  // Other distributors (when not Papagayo)
+  var otrosDistHtml = '';
+  var otrosSorted = Object.entries(otrosDistCount).sort(function(a,b){return b[1]-a[1];});
+  if(otrosSorted.length){
+    otrosDistHtml = '<div style="margin-top:14px"><div style="font-size:11px;font-weight:700;color:#6B7280;text-transform:uppercase;margin-bottom:8px">Otros distribuidores detectados en tiendas sin Papagayo</div>';
+    otrosSorted.forEach(function(e){
+      otrosDistHtml += '<span style="background:#FEF3C7;color:#B45309;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:600;margin:2px;display:inline-block">'+e[0]+': '+e[1]+' tienda'+(e[1]!==1?'s':'')+'</span>';
+    });
+    otrosDistHtml += '</div>';
+  }
+
+  // Frequency breakdown
+  var freqHtml = '';
+  var freqSorted = Object.entries(freqCount).sort(function(a,b){return b[1]-a[1];});
+  if(freqSorted.length){
+    freqHtml = '<div style="margin-top:14px"><div style="font-size:11px;font-weight:700;color:#6B7280;text-transform:uppercase;margin-bottom:8px">Frecuencia de entrega declarada</div>';
+    freqSorted.forEach(function(e){
+      freqHtml += '<span style="background:#EFF6FF;color:#1D4ED8;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:600;margin:2px;display:inline-block">'+e[0]+': '+e[1]+' tienda'+(e[1]!==1?'s':'')+'</span>';
+    });
+    freqHtml += '</div>';
+  }
+
+  // Store rows
+  var stR='';
+  arr.slice().sort(function(a,b){return(a.isoDate||'').localeCompare(b.isoDate||'');}).forEach(function(v){
+    var si=0,no=0,c=0;
+    CATS.forEach(function(cat){var cs=v.cats[cat.id];if(!cs)return;Object.values(cs.brands).forEach(function(val){if(val==='si')si++;else if(val==='no')no++;});c+=cs.comps.length;});
+    var sc=v.store.sat==='Insatisfecho'?'color:#B91C1C':v.store.sat==='Regular'?'color:#B45309':'color:#16803C';
+    var papBadge = v.store.papagayo==='si' ? '<span style="color:#16803C;font-weight:700">✓ Pap</span>' : v.store.papagayo==='no' ? '<span style="color:#B91C1C;font-weight:700">✗ Pap</span>' : '—';
+    stR+='<tr><td>'+(v.isoDate||v.date)+'</td><td><strong>'+v.store.nombre+'</strong></td><td>'+(v.store.zona||'—')+'</td><td>'+(v.store.tipo||'—')+'</td><td>'+(v.store.dist||'—')+'</td><td>'+papBadge+'</td><td style="'+sc+';font-weight:600">'+(v.store.sat||'—')+'</td><td>'+(v.store.freq||'—')+'</td><td style="color:#16803C;font-weight:700">'+si+'</td><td style="color:#B91C1C;font-weight:700">'+no+'</td><td style="color:#B45309">'+c+'</td><td>'+(v.store.accion||'—')+'</td></tr>';
+  });
+
+  // Cat rows
+  var cR='';
+  CATS.forEach(function(cat){
+    var cp=catPres[cat.n],total=cp.si+cp.no,p2=total>0?Math.round(cp.si/total*100):0;
+    var cm=[...new Set(cp.comp)].slice(0,5).join(', ');
+    var col=p2>=70?'#16803C':p2>=30?'#B45309':'#B91C1C';
+    cR+='<tr><td><strong>'+cat.n+'</strong></td><td style="color:#16803C;font-weight:700">'+cp.si+'</td><td style="color:#B91C1C;font-weight:700">'+cp.no+'</td><td style="color:'+col+';font-weight:700">'+p2+'%</td><td style="color:#B45309">'+(cm||'—')+'</td></tr>';
+  });
+
+  // ── PRICE BENCHMARK TABLE (ITP vs Competencia by category/line) ─────────
+  var benchR='';
+  Object.keys(priceBenchmark).sort().forEach(function(key){
+    var b = priceBenchmark[key];
+    if(!b.itp.length && !b.comp.length) return;
+    var itpAvg = b.itp.length ? (b.itp.reduce(function(a,x){return a+x;},0)/b.itp.length) : null;
+    var itpMin = b.itp.length ? Math.min.apply(null,b.itp) : null;
+    var itpMax = b.itp.length ? Math.max.apply(null,b.itp) : null;
+    // Group comp by marca
+    var compByMarca = {};
+    b.comp.forEach(function(c){
+      if(!compByMarca[c.marca]) compByMarca[c.marca]=[];
+      compByMarca[c.marca].push(c.precio);
+    });
+    var compHtml = Object.keys(compByMarca).map(function(m){
+      var vals = compByMarca[m];
+      var avg = vals.reduce(function(a,x){return a+x;},0)/vals.length;
+      return m+': €'+avg.toFixed(2);
+    }).join(' · ');
+    var diffHtml = '—';
+    if(itpAvg!==null && Object.keys(compByMarca).length){
+      var allCompVals = b.comp.map(function(c){return c.precio;});
+      var compAvg = allCompVals.reduce(function(a,x){return a+x;},0)/allCompVals.length;
+      var diff = itpAvg - compAvg;
+      var diffPct = compAvg>0 ? Math.round((diff/compAvg)*100) : 0;
+      diffHtml = (diff>=0?'+':'') + diffPct + '%' + (diff>=0?' más caro':' más barato') + ' que comp.';
+      diffHtml = '<span style="color:'+(diff>0?'#B91C1C':'#16803C')+';font-weight:700">'+diffHtml+'</span>';
+    }
+    benchR += '<tr><td><strong>'+key+'</strong></td>';
+    benchR += '<td style="color:#16803C;font-weight:700">'+(itpAvg!==null?'€'+itpAvg.toFixed(2)+(itpMin!==itpMax?' ('+itpMin.toFixed(2)+'–'+itpMax.toFixed(2)+')':''):'—')+'</td>';
+    benchR += '<td style="color:#B45309">'+(compHtml||'—')+'</td>';
+    benchR += '<td>'+diffHtml+'</td></tr>';
+  });
+
+  // Price rows (raw)
+  var pR='';
+  prices.forEach(function(p){ pR+='<tr><td>'+p.tienda+'</td><td>'+p.zona+'</td><td>'+p.cat+'</td><td>'+p.linea+'</td><td style="color:#16803C;font-weight:700">€'+p.precio+'</td><td>'+p.fecha+'</td></tr>'; });
+
+  // Comp rows
+  var compR='';
+  compItems.forEach(function(c){ compR+='<tr><td>'+c.tienda+'</td><td>'+c.zona+'</td><td>'+c.cat+'</td><td style="color:#B45309;font-weight:700">'+(c.marca||'—')+'</td><td>'+(c.producto||'—')+'</td><td style="font-weight:700">'+(c.precio?'€'+c.precio:'—')+'</td><td>'+(c.nota||'—')+'</td><td>'+c.fecha+'</td></tr>'; });
+
+  // Dist problems
+  var dpR='';
+  distProbs.forEach(function(d){
+    var papText = d.papagayo==='si' ? ' (Papagayo)' : d.papagayo==='no' ? ' (No Papagayo)' : '';
+    dpR+='<div style="background:#FEF2F2;border-left:4px solid #EF4444;border-radius:0 8px 8px 0;padding:12px 16px;margin-bottom:10px"><div style="font-weight:700;font-size:13px">'+d.tienda+' — '+d.dist+papText+' — '+d.fecha+'</div><div style="font-size:12px;margin-top:4px"><strong>Satisfacción:</strong> '+d.sat+' · <strong>Frecuencia:</strong> '+d.freq+' · <strong>Zona:</strong> '+d.zona+'<br><strong>Problema:</strong> '+d.prob+'</div></div>';
+  });
+
+  // Acciones
+  var acR='';
+  acciones.forEach(function(a){ acR+='<tr><td>'+a.fecha+'</td><td><strong>'+a.tienda+'</strong></td><td>'+a.accion+'</td></tr>'; });
+
+  // Zonas
+  var zTags=Object.entries(zonas).sort(function(a,b){return b[1]-a[1];}).map(function(e){return '<span style="background:#EFF6FF;color:#1D4ED8;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:600;margin:2px;display:inline-block">'+e[0]+': '+e[1]+'</span>';}).join(' ');
+  var dTags=Object.entries(dists).sort(function(a,b){return b[1]-a[1];}).map(function(e){return '<span style="background:#F0FDF4;color:#16803C;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:600;margin:2px;display:inline-block">'+e[0]+': '+e[1]+' tiendas</span>';}).join(' ');
+
+  // Photos
+  var phH='';
+  arr.forEach(function(v){
+    var vp=[];CATS.forEach(function(cat){(v.cats[cat.id]&&v.cats[cat.id].photos||[]).forEach(function(s){vp.push({cat:cat.n,src:s});});});
+    if(vp.length){phH+='<div style="margin-bottom:18px"><div style="font-size:13px;font-weight:700;color:#1A3C5C;margin-bottom:8px;padding-bottom:4px;border-bottom:1px solid #E2E5EA">'+v.store.nombre+' — '+(v.isoDate||v.date)+' — '+(v.store.zona||'')+'</div><div style="display:flex;flex-wrap:wrap;gap:10px">';vp.forEach(function(p){phH+='<div style="text-align:center"><img src="'+p.src+'" style="width:180px;height:135px;object-fit:cover;border-radius:8px;border:2px solid #E2E5EA"><div style="font-size:10px;color:#6B7280;margin-top:3px">'+p.cat+'</div></div>';});phH+='</div></div>';}
+  });
+
+  // Mejores clientes ITP
+  var bcR = '';
+  buenClientes.forEach(function(b){
+    bcR += '<div style="background:#F0FDF4;border-left:4px solid #22C55E;border-radius:0 8px 8px 0;padding:12px 16px;margin-bottom:8px"><div style="font-weight:700;font-size:13px">⭐ '+b.tienda+' — '+b.zona+' — '+b.dist+'</div>'+(b.conclusion?'<div style="font-size:12px;margin-top:4px;color:#374151">'+b.conclusion+'</div>':'')+'</div>';
+  });
+
+  // Conclusiones cualitativas
+  var conclR = '';
+  conclusiones.forEach(function(c){
+    conclR += '<div style="background:#FFFBEB;border-left:4px solid #F59E0B;border-radius:0 8px 8px 0;padding:12px 16px;margin-bottom:8px"><div style="font-weight:700;font-size:13px">'+c.tienda+' — '+c.zona+' — '+c.fecha+'</div><div style="font-size:12px;margin-top:4px;color:#374151">'+c.texto+'</div></div>';
+  });
+
+  // Bullets
+  var bl='<li>Se visitaron <strong>'+arr.length+' tiendas</strong> en el periodo '+rLabel+'.</li>';
+  bl+='<li><strong>'+papSi+' de '+totalTiendas+' tiendas ('+papPct+'%)</strong> están atendidas por Papagayo'+(papNo>0?'; <strong>'+papNo+' tiendas ('+papNoPct+'%)</strong> trabajan con otro distribuidor.':'.')+'</li>';
+  if(satTotal>0) bl+='<li>Índice de satisfacción con el distribuidor: <strong>'+satPct+'%</strong> ('+satTotal+' tiendas evaluadas).</li>';
+  bl+='<li>Cobertura ITP promedio: <strong>'+pct+'%</strong> ('+tSi+' presentes / '+tNo+' ausentes).</li>';
+  bl+='<li>Se relevaron <strong>'+tC+' productos de la competencia</strong> en gondola.</li>';
+  if(distProbs.length) bl+='<li><strong>'+distProbs.length+' tienda'+(distProbs.length>1?'s':'')+' con problemas de distribuidor</strong> — requiere seguimiento urgente.</li>';
+  if(acciones.length) bl+='<li><strong>'+acciones.length+' accion'+(acciones.length>1?'es':'')+' pendiente'+(acciones.length>1?'s':'')+' de seguimiento.</strong></li>';
+  if(buenClientes.length) bl+='<li><strong>'+buenClientes.length+' tienda'+(buenClientes.length>1?'s':'')+' identificada'+(buenClientes.length>1?'s':'')+' como buen cliente ITP</strong> — relacion comercial solida.</li>';
+
+  var CSS = 'body{font-family:Arial,sans-serif;margin:0;padding:0;color:#111;font-size:13px;line-height:1.5}';
+  CSS += '.pg{max-width:980px;margin:0 auto;padding:32px 28px}';
+  CSS += '.rh{background:#1A3C5C;color:#fff;padding:26px 30px;border-radius:12px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:flex-start}';
+  CSS += '.rh h1{font-size:22px;font-weight:700;margin:0 0 5px}.rh p{font-size:12px;opacity:.7;margin:0}';
+  CSS += '.rh-r{text-align:right}.rh-b{background:rgba(255,255,255,.15);border-radius:8px;padding:8px 14px;font-size:13px;font-weight:600}';
+  CSS += '.kpi{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:24px}';
+  CSS += '.k{background:#F4F5F7;border-radius:10px;padding:13px;text-align:center;border:1px solid #E2E5EA}';
+  CSS += '.kv{font-size:26px;font-weight:700}.kl{font-size:10px;color:#6B7280;margin-top:3px;text-transform:uppercase}';
+  CSS += '.sec{margin-bottom:26px}.st{font-size:15px;font-weight:700;color:#1A3C5C;border-bottom:3px solid #E8500A;padding-bottom:5px;margin-bottom:13px}';
+  CSS += 'table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}';
+  CSS += 'th{background:#1A3C5C;color:#fff;padding:7px 9px;text-align:left;font-size:11px;font-weight:600}';
+  CSS += 'td{padding:6px 9px;border-bottom:1px solid #E2E5EA;vertical-align:top}';
+  CSS += 'tr:nth-child(even)td{background:#F8F9FB}';
+  CSS += '.ab{background:#FFFBEB;border-left:4px solid #F59E0B;border-radius:0 8px 8px 0;padding:13px 16px;margin-bottom:8px}';
+  CSS += '.ag{background:#F0FDF4;border-left:4px solid #22C55E;border-radius:0 8px 8px 0;padding:13px 16px;margin-bottom:8px}';
+  CSS += '.chart-box{background:#F8F9FB;border:1px solid #E2E5EA;border-radius:12px;padding:20px;display:flex;align-items:center;justify-content:center;gap:30px;flex-wrap:wrap}';
+  CSS += '.footer{margin-top:34px;padding-top:14px;border-top:2px solid #E2E5EA;font-size:10px;color:#9CA3AF;text-align:center}';
+  CSS += '@media print{.np{display:none}.pg{padding:20px}}';
+
+  var bd = '<div class="pg">';
+  bd += '<div class="rh"><div><h1>Informe de Relevamiento de Mercado</h1><p>Intertropico · Canal tradicional · Barcelona y Cataluña</p><p style="margin-top:5px;opacity:.9;font-size:14px;font-weight:600">Periodo: '+rLabel+'</p></div><div class="rh-r"><div class="rh-b">'+gDate+'</div><div style="margin-top:7px;font-size:12px;opacity:.6">Nicolas Brandam — Desarrollo Comercial</div><div style="margin-top:3px;font-size:11px;opacity:.5">CONFIDENCIAL</div></div></div>';
+
+  bd += '<div class="kpi"><div class="k"><div class="kv">'+arr.length+'</div><div class="kl">Tiendas visitadas</div></div><div class="k"><div class="kv" style="color:#16803C">'+papPct+'%</div><div class="kl">Con Papagayo</div></div><div class="k"><div class="kv" style="color:#1D4ED8">'+satPct+'%</div><div class="kl">Satisfacción dist.</div></div><div class="k"><div class="kv" style="color:'+(pct>=70?'#16803C':pct>=30?'#B45309':'#B91C1C')+'">'+pct+'%</div><div class="kl">Cobertura ITP</div></div><div class="k"><div class="kv" style="color:#B45309">'+tC+'</div><div class="kl">Competencia</div></div></div>';
+
+  // Papagayo + Satisfaction section with charts
+  bd += '<div class="sec"><div class="st">Cobertura de distribución — Papagayo vs. otros</div>';
+  bd += '<div class="chart-box">';
+  bd += '<div>'+papDonut+'</div>';
+  bd += '<div style="flex:1;min-width:220px">'+distPapText+otrosDistHtml+freqHtml+'</div>';
+  bd += '</div></div>';
+
+  if(satTotal>0){
+    bd += '<div class="sec"><div class="st">Satisfacción declarada con el distribuidor</div>';
+    bd += '<div class="chart-box" style="display:block">'+satBarChart()+'</div></div>';
+  }
+
+  bd += '<div class="sec"><div class="st">Cobertura geografica</div><div style="margin-bottom:10px"><strong style="font-size:11px;color:#6B7280;text-transform:uppercase">Por zona:</strong><br><div style="margin-top:6px">'+zTags+'</div></div><div><strong style="font-size:11px;color:#6B7280;text-transform:uppercase">Distribuidores principales:</strong><br><div style="margin-top:6px">'+dTags+'</div></div></div>';
+
+  bd += '<div class="sec"><div class="st">Tiendas visitadas — detalle completo</div><table><thead><tr><th>Fecha</th><th>Tienda</th><th>Zona</th><th>Tipo</th><th>Distribuidor</th><th>Pap.</th><th>Satisfaccion</th><th>Frecuencia</th><th>ITP Si</th><th>ITP No</th><th>Comp.</th><th>Proxima accion</th></tr></thead><tbody>'+stR+'</tbody></table></div>';
+
+  if(dpR){ bd+='<div class="sec"><div class="st">Problemas con distribuidores ('+distProbs.length+')</div>'+dpR+'<div style="background:#FFF7ED;border-radius:8px;padding:12px;margin-top:8px;font-size:12px"><strong>Nota para direccion:</strong> Los problemas de servicio afectan la presencia de productos ITP en tienda. Se recomienda revisar los SLA con los distribuidores mencionados.</div></div>'; }
+  else{ bd+='<div class="sec"><div class="st">Relacion con distribuidores</div><div class="ag"><strong>Sin quejas registradas en el periodo.</strong> Todos los clientes reportaron relacion satisfactoria.</div></div>'; }
+
+  bd += '<div class="sec"><div class="st">Presencia Intertropico / Morixe por categoria</div><table><thead><tr><th>Categoria</th><th>Si</th><th>No</th><th>Cobertura</th><th>Competencia principal</th></tr></thead><tbody>'+cR+'</tbody></table></div>';
+
+  if(benchR) bd+='<div class="sec"><div class="st">Benchmark de precios — ITP vs. Competencia (ej. Harina PAN vs Goya)</div><table><thead><tr><th>Categoria / Referencia</th><th>Precio ITP (prom.)</th><th>Precio Competencia</th><th>Diferencia</th></tr></thead><tbody>'+benchR+'</tbody></table></div>';
+
+  if(pR) bd+='<div class="sec"><div class="st">Detalle de precios ITP relevados en gondola</div><table><thead><tr><th>Tienda</th><th>Zona</th><th>Categoria</th><th>Producto</th><th>Precio</th><th>Fecha</th></tr></thead><tbody>'+pR+'</tbody></table></div>';
+  if(compR) bd+='<div class="sec"><div class="st">Competencia relevada por categoria y tienda</div><table><thead><tr><th>Tienda</th><th>Zona</th><th>Categoria</th><th>Marca</th><th>Producto</th><th>Precio</th><th>Obs.</th><th>Fecha</th></tr></thead><tbody>'+compR+'</tbody></table></div>';
+  if(acR) bd+='<div class="sec"><div class="st">Proximas acciones comerciales</div><table><thead><tr><th>Fecha</th><th>Tienda</th><th>Accion pendiente</th></tr></thead><tbody>'+acR+'</tbody></table></div>';
+  if(bcR) bd+='<div class="sec"><div class="st">⭐ Mejores clientes ITP identificados</div>'+bcR+'</div>';
+  if(conclR) bd+='<div class="sec"><div class="st">💬 Conclusiones cualitativas por tienda</div>'+conclR+'</div>';
+  if(phH) bd+='<div class="sec"><div class="st">Registro fotografico de gondola</div>'+phH+'</div>';
+  bd+='<div class="sec"><div class="st">Resumen ejecutivo del periodo</div><div class="ab"><strong>Hallazgos principales:</strong><ul style="margin:8px 0 0 16px;font-size:12px;line-height:1.8">'+bl+'</ul></div></div>';
+  bd+='<div class="footer">Intertropico · Desarrollo Comercial Cataluna 2026 · Nicolas Brandam — CONFIDENCIAL<br>Generado el '+gDate+' desde la app de campo</div>';
+  bd+='</div>';
+  bd+='<div class="np" style="text-align:center;padding:20px;background:#F4F5F7"><button onclick="window.print()" style="padding:13px 28px;background:#1A3C5C;color:#fff;border:none;border-radius:9px;font-size:15px;font-weight:700;cursor:pointer;margin-right:10px">Imprimir / Guardar PDF</button><button onclick="window.close()" style="padding:13px 22px;background:transparent;color:#6B7280;border:1.5px solid #E2E5EA;border-radius:9px;font-size:14px;font-weight:600;cursor:pointer">Cerrar</button></div>';
+
+  var htm = '<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Informe ITP '+rLabel+'</title><style>'+CSS+'</style></head><body>'+bd+'</body></html>';
+  var blob = new Blob([htm], {type:'text/html;charset=utf-8'});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = 'informe_itp_'+(desde===hasta?desde:desde+'_al_'+hasta)+'.html';
+  a.click(); URL.revokeObjectURL(url);
+  toast('Informe generado — abrilo y guarda como PDF', 4000);
+}
+
+
+// ── SUPABASE CONFIG ────────────────────────────────────────────────────────
+var SB_LAST_ERR = '';
+var SB_URL = 'https://owzlnbrmilqoxwuxrttf.supabase.co';
+var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im93emxuYnJtaWxxb3h3dXhydHRmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE1MDcwNDgsImV4cCI6MjA5NzA4MzA0OH0.P6J8AuT-ayE2BFhW1fPZ4PO6oN2usK_9oRX7hR86ZWU';
+
+async function sbSave(v) {
+  try {
+    var r = await fetch(SB_URL + '/rest/v1/visitas', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': SB_KEY,
+        'Authorization': 'Bearer ' + SB_KEY,
+        'Prefer': 'resolution=merge-duplicates'
+      },
+      body: JSON.stringify({
+        id: v.id,
+        fecha: v.date,
+        iso_date: v.isoDate,
+        store: v.store,
+        cats: v.cats,
+        updated_at: new Date().toISOString()
+      })
+    });
+    if (r.ok || r.status === 201) { SB_LAST_ERR = ''; return true; }
+    var t = ''; try { t = await r.text(); } catch(e2) {}
+    SB_LAST_ERR = 'HTTP ' + r.status + (t ? ' - ' + t.slice(0,200) : '');
+    return false;
+  } catch(e) {
+    SB_LAST_ERR = 'Sin respuesta del servidor (red/CORS/proyecto pausado): ' + (e && e.message ? e.message : e);
+    return false;
+  }
+}
+
+async function sbLoad() {
+  try {
+    var r = await fetch(SB_URL + '/rest/v1/visitas?select=*&order=iso_date.desc', {
+      headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY }
+    });
+    if (!r.ok) {
+      var te = ''; try { te = await r.text(); } catch(e2) {}
+      SB_LAST_ERR = 'HTTP ' + r.status + (te ? ' - ' + te.slice(0,200) : '');
+      return null;
+    }
+    SB_LAST_ERR = '';
+    var data = await r.json();
+    if (!Array.isArray(data) || !data.length) return null;
+    return data.map(function(row) {
+      return {
+        id: row.id,
+        date: row.fecha,
+        isoDate: row.iso_date,
+        store: row.store || {},
+        cats: row.cats || newCatState(),
+        synced: true
+      };
+    });
+  } catch(e) {
+    SB_LAST_ERR = 'Sin respuesta del servidor (red/CORS/proyecto pausado): ' + (e && e.message ? e.message : e);
+    return null;
+  }
+}
+
+async function syncFromCloud() {
+  toast('Cargando desde la nube...', 3000);
+  var cloud = await sbLoad();
+  if (cloud && cloud.length) {
+    var localIds = new Set(visits.map(function(v){ return v.id; }));
+    cloud.forEach(function(v) {
+      if (!localIds.has(v.id)) visits.unshift(v);
+      else {
+        var idx = visits.findIndex(function(x){ return x.id === v.id; });
+        if (idx >= 0) visits[idx] = v;
+      }
+    });
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(visits)); } catch(e) {}
+    renderHome();
+    toast(cloud.length + ' visitas cargadas desde la nube', 3000);
+  } else if (SB_LAST_ERR) {
+    toast('No se pudo leer la nube: ' + SB_LAST_ERR, 6000);
+  } else {
+    toast('Conectado, pero la tabla est\u00e1 vac\u00eda', 3000);
+  }
+  sbRetryPending();
+}
+
+
+// ── PAPAGAYO & OTROS DISTRIBUIDORES ──────────────────────────────────────
+function setPapagayo(val){
+  if(!curV) return;
+  curV.store.papagayo = curV.store.papagayo === val ? '' : val;
+  var si=document.getElementById('pap-si'), no=document.getElementById('pap-no');
+  if(si) si.style.cssText = curV.store.papagayo==='si' ? 'flex:1;padding:11px;border:1.5px solid #86EFAC;border-radius:9px;font-size:14px;font-weight:600;cursor:pointer;background:#DCFCE7;color:#16803C;font-family:DM Sans,sans-serif' : 'flex:1;padding:11px;border:1.5px solid var(--border);border-radius:9px;font-size:14px;font-weight:600;cursor:pointer;background:transparent;color:var(--muted);font-family:DM Sans,sans-serif';
+  if(no) no.style.cssText = curV.store.papagayo==='no' ? 'flex:1;padding:11px;border:1.5px solid #FCA5A5;border-radius:9px;font-size:14px;font-weight:600;cursor:pointer;background:#FEE2E2;color:#B91C1C;font-family:DM Sans,sans-serif' : 'flex:1;padding:11px;border:1.5px solid var(--border);border-radius:9px;font-size:14px;font-weight:600;cursor:pointer;background:transparent;color:var(--muted);font-family:DM Sans,sans-serif';
+  if(curV.store.papagayo==='si'){
+    var d=document.getElementById('fdist'); if(d&&!d.value){d.value='Papagayo';curV.store.dist='Papagayo';}
+  }
+}
+
+function resetPapagayoUI(){
+  var si=document.getElementById('pap-si'),no=document.getElementById('pap-no');
+  var base='flex:1;padding:11px;border:1.5px solid var(--border);border-radius:9px;font-size:14px;font-weight:600;cursor:pointer;background:transparent;color:var(--muted);font-family:DM Sans,sans-serif';
+  if(si) si.style.cssText=base;
+  if(no) no.style.cssText=base;
+  var el=document.getElementById('otros-dist-list'); if(el) el.innerHTML='';
+}
+
+function repopulatePapagayoUI(){
+  if(!curV) return;
+  setPapagayo(curV.store.papagayo||'__none__');
+  if(curV.store.papagayo) setPapagayo(curV.store.papagayo);
+  renderOtrosDist();
+}
+
+function renderOtrosDist(){
+  var el=document.getElementById('otros-dist-list'); if(!el) return;
+  el.innerHTML='';
+  if(!curV||!curV.store.otrosDist) return;
+  curV.store.otrosDist.forEach(function(d,i){
+    var row=document.createElement('div');
+    row.style.cssText='display:flex;align-items:center;gap:8px;margin-bottom:6px';
+    row.innerHTML='<input type="text" placeholder="Nombre del distribuidor..." value="'+(d||'')+'" oninput="updateOtroDist('+i+',this.value)" style="flex:1;font-size:14px;padding:8px 10px;border:1.5px solid var(--border);border-radius:8px;background:transparent;color:var(--text);font-family:DM Sans,sans-serif">'+
+      '<button onclick="removeOtroDist('+i+')" style="background:none;border:none;color:var(--red);font-size:18px;cursor:pointer;padding:4px;flex-shrink:0">&#x2715;</button>';
+    el.appendChild(row);
+  });
+}
+
+function addOtroDist(){
+  if(!curV.store.otrosDist) curV.store.otrosDist=[];
+  curV.store.otrosDist.push('');
+  renderOtrosDist();
+  setTimeout(function(){
+    var inputs=document.getElementById('otros-dist-list').querySelectorAll('input');
+    if(inputs.length) inputs[inputs.length-1].focus();
+  },100);
+}
+
+function updateOtroDist(i,val){ if(curV.store.otrosDist) curV.store.otrosDist[i]=val; }
+function removeOtroDist(i){ curV.store.otrosDist.splice(i,1); renderOtrosDist(); }
+
+
+// ── CONCLUSION & BUEN CLIENTE ────────────────────────────────────────────
+function setBuenCliente(val){
+  if(!curV) return;
+  curV.store.buenCliente = curV.store.buenCliente === val ? '' : val;
+  var si=document.getElementById('bc-si'), no=document.getElementById('bc-no');
+  if(si) si.className = 'bc-tog' + (curV.store.buenCliente==='si' ? ' bc-on' : '');
+  if(no) no.className = 'bc-tog' + (curV.store.buenCliente==='no' ? ' bc-on' : '');
+}
+
+function repopulateConclusion(){
+  if(!curV) return;
+  var ta = document.getElementById('f-conclusion');
+  if(ta) ta.value = curV.store.conclusion || '';
+  var si=document.getElementById('bc-si'), no=document.getElementById('bc-no');
+  if(si) si.className = 'bc-tog' + (curV.store.buenCliente==='si' ? ' bc-on' : '');
+  if(no) no.className = 'bc-tog' + (curV.store.buenCliente==='no' ? ' bc-on' : '');
+}
+
+
+// ── WARN BEFORE LEAVING WITH UNSAVED DATA ────────────────────────────────
+window.addEventListener('beforeunload', function(e){
+  if(curV && curV.store && curV.store.nombre){
+    e.preventDefault();
+    e.returnValue = '';
+    return '';
+  }
+});
+
+// ── REINTENTO AUTOMATICO DE PENDIENTES ──────────────────────────
+var sbRetrying = false;
+async function sbRetryPending(silent) {
+  if (sbRetrying) return;
+  var pend = visits.filter(function(v){ return !v.synced; });
+  if (!pend.length) return;
+  sbRetrying = true;
+  var okCount = 0;
+  for (var i = 0; i < pend.length; i++) {
+    var ok = await sbSave(pend[i]);
+    if (ok) { pend[i].synced = true; okCount++; } else { break; }
+  }
+  saveV(); renderHome();
+  sbRetrying = false;
+  if (okCount && !silent) toast(okCount + ' visitas pendientes subidas a la nube', 3000);
+}
+window.addEventListener('online', function(){ sbRetryPending(true); });
+setInterval(function(){ if (navigator.onLine) sbRetryPending(true); }, 120000);
+
+// ── DIAGNOSTICO ─────────────────────────────────────────
+function diagBox(html) {
+  var old = document.getElementById('diagbox');
+  if (old) old.remove();
+  var d = document.createElement('div');
+  d.id = 'diagbox';
+  d.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:18px';
+  d.innerHTML = '<div style="background:#fff;border-radius:14px;max-width:520px;width:100%;max-height:80%;overflow:auto;padding:18px;font-family:DM Sans,sans-serif">'
+    + '<div style="font-size:15px;font-weight:700;color:#1A3C5C;margin-bottom:10px">Diagn&oacute;stico de conexi&oacute;n</div>'
+    + '<div style="font-size:13px;line-height:1.6;color:#111827;word-break:break-word">' + html + '</div>'
+    + '<button onclick="document.getElementById(\'diagbox\').remove()" style="margin-top:14px;width:100%;padding:11px;border:none;border-radius:9px;background:#1A3C5C;color:#fff;font-weight:700;font-size:14px;font-family:DM Sans,sans-serif;cursor:pointer">Cerrar</button>'
+    + '</div>';
+  document.body.appendChild(d);
+}
+function diagLine(label, ok, detail) {
+  return '<div style="margin-bottom:9px"><strong>' + (ok ? '\u2705' : '\u274C') + ' ' + label + '</strong><br><span style="color:#6B7280;font-size:12px">' + detail + '</span></div>';
+}
+async function sbDiag() {
+  diagBox('Probando...');
+  var h = '';
+  h += diagLine('Internet', navigator.onLine, navigator.onLine ? 'El dispositivo reporta conexi\u00f3n' : 'El dispositivo est\u00e1 sin conexi\u00f3n');
+  h += diagLine('Datos en el tel\u00e9fono', true, visits.length + ' visitas guardadas localmente, ' + visits.filter(function(v){return !v.synced;}).length + ' sin subir');
+
+  // 1. Proyecto responde
+  var alive = false;
+  try {
+    var r0 = await fetch(SB_URL + '/rest/v1/', { headers: { 'apikey': SB_KEY } });
+    alive = r0.status < 500;
+    h += diagLine('Proyecto Supabase responde', alive, 'HTTP ' + r0.status + (r0.status === 401 ? ' - clave rechazada (la anon key ya no es v\u00e1lida)' : ''));
+  } catch(e) {
+    h += diagLine('Proyecto Supabase responde', false, 'No responde: ' + (e && e.message ? e.message : e) + '. Proyecto pausado, borrado, o URL cambiada.');
+  }
+
+  // 2. Lectura de la tabla
+  try {
+    var r1 = await fetch(SB_URL + '/rest/v1/visitas?select=id&limit=1', { headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY } });
+    var t1 = ''; try { t1 = await r1.text(); } catch(e2) {}
+    var hint = '';
+    if (r1.status === 401) hint = ' -> la anon key no es v\u00e1lida (rotada o legacy desactivada)';
+    if (r1.status === 404) hint = ' -> la tabla "visitas" no existe en este proyecto';
+    if (r1.ok && t1.trim() === '[]') hint = ' -> conecta pero devuelve 0 filas: RLS sin pol\u00edtica de SELECT, o la tabla est\u00e1 vac\u00eda';
+    h += diagLine('Leer tabla visitas', r1.ok, 'HTTP ' + r1.status + ' ' + t1.slice(0,150) + hint);
+  } catch(e) {
+    h += diagLine('Leer tabla visitas', false, (e && e.message ? e.message : e));
+  }
+
+  // 3. Escritura
+  var testId = 'diag_' + Date.now();
+  try {
+    var r2 = await fetch(SB_URL + '/rest/v1/visitas', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Prefer': 'resolution=merge-duplicates' },
+      body: JSON.stringify({ id: testId, fecha: 'DIAGNOSTICO', iso_date: new Date().toISOString().slice(0,10), store: { nombre: 'TEST DIAGNOSTICO' }, cats: {}, updated_at: new Date().toISOString() })
+    });
+    var t2 = ''; try { t2 = await r2.text(); } catch(e2) {}
+    var hint2 = '';
+    if (r2.status === 401 || r2.status === 403) hint2 = ' -> RLS activo sin pol\u00edtica de INSERT para anon';
+    if (r2.status === 404) hint2 = ' -> la tabla "visitas" no existe';
+    h += diagLine('Escribir en la nube', r2.ok || r2.status === 201, 'HTTP ' + r2.status + ' ' + t2.slice(0,150) + hint2);
+    if (r2.ok || r2.status === 201) {
+      try { await fetch(SB_URL + '/rest/v1/visitas?id=eq.' + testId, { method: 'DELETE', headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY } }); } catch(e3) {}
+    }
+  } catch(e) {
+    h += diagLine('Escribir en la nube', false, (e && e.message ? e.message : e));
+  }
+
+  h += '<div style="margin-top:12px;padding:10px;background:#F8F9FB;border-radius:8px;font-size:11px;color:#6B7280">El relevamiento funciona igual sin nube: todo se guarda en el tel\u00e9fono y sube solo cuando vuelve la conexi\u00f3n.</div>';
+  diagBox(h);
+}
+
+// ── ERRORES JS VISIBLES ─────────────────────────────────────
+window.addEventListener('error', function(ev) {
+  var b = document.getElementById('jserr');
+  if (!b) {
+    b = document.createElement('div');
+    b.id = 'jserr';
+    b.style.cssText = 'position:fixed;bottom:0;left:0;right:0;z-index:9998;background:#B91C1C;color:#fff;font-size:11px;padding:8px 12px;font-family:monospace;max-height:30%;overflow:auto';
+    b.onclick = function(){ b.remove(); };
+    document.body.appendChild(b);
+  }
+  b.textContent = 'Error: ' + (ev.message || '') + ' @ ' + (ev.lineno || '?') + ' (toca para cerrar)';
+});
+
+// ── INIT ───────────────────────────────────────────────────────────────────
+renderHome();
+// Auto load from Supabase on start
+setTimeout(function(){ syncFromCloud(); }, 1000);
+</script>
+</body>
+</html>
